@@ -6,7 +6,6 @@
 > |---|---|---|
 > | **GitHub Pages（唯一在线入口）** | **https://nikki-234.github.io/class-english-dashboard/** | 返回 `text/html`，浏览器直接渲染 |
 > | 仓库源码 | https://github.com/Nikki-234/class-english-dashboard | 查看 / 克隆 / 生成器代码 |
-> | 教学实施方案 | 仓库根目录 `英语写作数智化教学实施方案.docx` | 配套教学方案，含四大部分完整论述、工具部署地址与访问二维码 |
 >
 > 页面为**单文件 HTML**，教师可直接编辑数据、追踪每个学生的学习进度。
 >
