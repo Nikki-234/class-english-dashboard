@@ -527,6 +527,26 @@ button { font-family: inherit; cursor: pointer; }
 .field-row select:focus, .field-row input:focus {
   outline: none; border-color: var(--ink-3);
 }
+.gate-switch {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 14px; margin-bottom: 4px;
+  border: 1px dashed var(--line); border-radius: var(--r-md);
+}
+.gate-switch-l { font-size: 12px; color: var(--ink-3); }
+
+.gate-quick {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 12px 14px; margin-bottom: 4px;
+  background: var(--surface-2); border-radius: var(--r-md);
+}
+.gate-quick-l { font-size: 12px; color: var(--ink-3); }
+.gate-quick-b {
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); font-size: 12px; padding: 5px 11px;
+  border-radius: var(--r-sm); font-family: inherit;
+}
+.gate-quick-b:hover { background: var(--surface); color: var(--ink); border-color: var(--ink-3); }
+
 .gate-foot {
   display: flex; align-items: center; justify-content: space-between;
   gap: 12px; margin-top: 24px; padding-top: 18px;
@@ -2566,7 +2586,7 @@ function buildGate() {
     gate.innerHTML = `
       <div class="gate-inner">
         <h2>选择你的身份</h2>
-        <p class="lead">每个人首次打开时创建自己的档案，设置只保存在你自己的浏览器里，互不影响。</p>
+        <p class="lead">每个人首次打开时创建自己的档案，设置只保存在你自己的浏览器里，互不影响。<b>换了设备或换了人用，请点右上角「切换身份」重新选择。</b></p>
 
         <div class="role-grid">
           <button class="role-card ${state.role==='teacher'?'on':''}" data-role="teacher">
@@ -2594,13 +2614,24 @@ function buildGate() {
           <input type="text" id="gateName" placeholder="例如：李老师 / 王小明 / 张女士" value="${state.name}">
         </div>
 
+        <div class="gate-quick">
+          <span class="gate-quick-l">没找到自己？</span>
+          <button class="gate-quick-b" id="gateQuickStudent">直接看我的记录</button>
+          <button class="gate-quick-b" id="gateQuickTeacher">直接看全班</button>
+        </div>
+
+        <div class="gate-switch">
+          <span class="gate-switch-l">这台设备之前用过？</span>
+          <button class="gate-quick-b" id="gateSwitchExisting">切换到已有身份</button>
+        </div>
+
         <div class="gate-foot">
           <div class="hint">
             ${isStudent
               ? '档案保存在本机浏览器；换设备打开请用右下角「导出」保存，再在新设备「导入」。'
               : '可在顶部「个性化设置」中调整显示哪些面板、主题配色与数据密度。'}
           </div>
-          <button class="btn-lg" id="gateStart" ${isStudent && !state.studentId ? 'disabled' : ''}>进入仪表盘</button>
+          <button class="btn-lg" id="gateStart">进入仪表盘</button>
         </div>
       </div>
     `;
@@ -2612,7 +2643,43 @@ function buildGate() {
     if (sel) sel.onchange = e => { state.studentId = e.target.value; render(); };
     const nm = gate.querySelector('#gateName');
     if (nm) nm.oninput = e => { state.name = e.target.value; };
+    const qs = gate.querySelector('#gateQuickStudent');
+    if (qs) qs.onclick = () => {
+      const sel = gate.querySelector('#gateStudent');
+      const sid = sel ? sel.value : (STUDENTS[0] && STUDENTS[0].id);
+      saveProfile({
+        role: 'student',
+        name: (gate.querySelector('#gateName') || {}).value || '',
+        studentId: sid,
+        studentName: (STUDENTS.find(x => x.id === sid) || {}).name || ''
+      });
+      enterApp();
+    };
+    const sw = gate.querySelector('#gateSwitchExisting');
+    if (sw) sw.onclick = () => {
+      const p = loadProfile();
+      if (!p) { toast('本机没有已保存的身份档案'); return; }
+      PROFILE = p;
+      enterApp();
+    };
+
+    const qt = gate.querySelector('#gateQuickTeacher');
+    if (qt) qt.onclick = () => {
+      saveProfile({
+        role: 'teacher',
+        name: (gate.querySelector('#gateName') || {}).value || '',
+        studentId: '', studentName: ''
+      });
+      enterApp();
+    };
+
     gate.querySelector('#gateStart').onclick = () => {
+      if (isStudent && !state.studentId) {
+        const sel = gate.querySelector('#gateStudent');
+        toast('请先在上面的下拉框中选择自己');
+        if (sel) sel.focus();
+        return;
+      }
       const sid = state.studentId || (STUDENTS[0] && STUDENTS[0].id);
       const stu = STUDENTS.find(s => s.id === sid);
       saveProfile({
@@ -3766,12 +3833,25 @@ function renderFeedbackLoop(list) {
   const el = document.getElementById('feedbackLoop');
   if (!el) return;
 
+  // 角色范围: 学生/家长只看自己的作文记录, 老师看全班
+  const isTeacher = !PROFILE || PROFILE.role === 'teacher';
   const all = [];
   list.forEach(s => { ensureWritings(s); s.writings.forEach(w => all.push({ w, s })); });
 
+  // 标题随角色变化
+  const flTitle = document.querySelector('#panelFeedback h2');
+  if (flTitle && !isTeacher) {
+    flTitle.innerHTML = '我的作文反馈记录 <span class="meta">写—反馈—重写 闭环</span>';
+  } else if (flTitle) {
+    flTitle.innerHTML = '「写—反馈—重写」闭环追踪 <span class="meta">反馈覆盖率 · 重写落实率 · 提分幅度</span>';
+  }
+
   if (!all.length) {
-    el.innerHTML = '<div class="empty" style="padding:22px">尚无作文记录。'
-      + '在学生详情的「作文反馈」中记录后，此处会显示反馈闭环的班级统计。</div>';
+    el.innerHTML = '<div class="empty" style="padding:22px">'
+      + (isTeacher
+          ? '尚无作文记录。在学生详情的「作文反馈」中记录后，此处会显示反馈闭环的班级统计。'
+          : '你还没有作文记录。可在下方「作文反馈档案」中添加，或等老师批改后录入。')
+      + '</div>';
     return;
   }
 
@@ -3876,12 +3956,19 @@ function renderFeedbackLoop(list) {
           </div>
         </div>
         <div class="fl-concl">
-          ${actionTotal
-            ? `共布置 ${actionTotal} 条修改行动项，已完成 ${actionDone} 条（${actRate.toFixed(0)}%）。`
-            : '尚未布置修改行动项。建议每篇作文至少给出 2 条可执行的修改建议。'}
-          ${rewritten.length
-            ? `重写后平均提分 ${avgGain >= 0 ? '+' : ''}${avgGain.toFixed(1)} 分。`
-            : '完成重写后可在此看到提分幅度——这是验证反馈有效性的关键数据。'}
+          ${isTeacher
+            ? `${actionTotal
+                ? `共布置 ${actionTotal} 条修改行动项，已完成 ${actionDone} 条（${actRate.toFixed(0)}%）。`
+                : '尚未布置修改行动项。建议每篇作文至少给出 2 条可执行的修改建议。'}
+               ${rewritten.length
+                ? `重写后平均提分 ${avgGain >= 0 ? '+' : ''}${avgGain.toFixed(1)} 分。`
+                : '完成重写后可在此看到提分幅度——这是验证反馈有效性的关键数据。'}`
+            : `${actionTotal
+                ? `你共收到 ${actionTotal} 条修改建议，已完成 ${actionDone} 条（${actRate.toFixed(0)}%）。`
+                : '还没有收到具体的修改建议。'}
+               ${rewritten.length
+                ? `按反馈重写后，你平均提分 ${avgGain >= 0 ? '+' : ''}${avgGain.toFixed(1)} 分。`
+                : '按反馈完成重写后，这里会显示你的提分幅度。'}`}
         </div>
       </section>
     </div>`;
