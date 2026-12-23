@@ -262,18 +262,26 @@ def main():
     ap.add_argument("output", help="输出的 .html 路径")
     ap.add_argument("--title", help="页面标题(默认自动生成)")
     ap.add_argument("--class-name", help="班级名称,如 '高二(5)班'")
+    ap.add_argument("--students-json", help="学生数据 JSON 文件(含作文记录等扩展字段)")
     args = ap.parse_args()
 
-    if not os.path.exists(args.roster):
+    if not args.students_json and not os.path.exists(args.roster):
         sys.exit(f"成绩表不存在: {args.roster}")
     if not os.path.exists(TEMPLATE_PATH):
         sys.exit(f"模板不存在: {TEMPLATE_PATH}")
 
-    print(f"[1/4] 读取成绩表: {args.roster}")
-    students, auto_class = read_roster(args.roster)
-    print(f"      读取到 {len(students)} 名学生")
-    if auto_class:
-        print(f"      识别到班级: {auto_class}")
+    if args.students_json:
+        print(f"[1/4] 读取学生数据: {args.students_json}")
+        with open(args.students_json, "r", encoding="utf-8") as f:
+            students = json.load(f)
+        auto_class = None
+        print(f"      读取到 {len(students)} 名学生")
+    else:
+        print(f"[1/4] 读取成绩表: {args.roster}")
+        students, auto_class = read_roster(args.roster)
+        print(f"      读取到 {len(students)} 名学生")
+        if auto_class:
+            print(f"      识别到班级: {auto_class}")
 
     stats = analyze(students)
     print("[2/4] 分析完成:")

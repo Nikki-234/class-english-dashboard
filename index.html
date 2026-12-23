@@ -879,6 +879,354 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
    本文件避免使用 inset 简写(Chrome 87+)与 flex gap(Chrome 84+),
    以兼容较旧的 Chromium 内核浏览器(如 360Chrome 12.2 / Chrome 78)。
    若确认目标浏览器较新,可改回 inset: 0 简写写法。 */
+/* ============================================================
+   写作诊断面板样式
+   ============================================================ */
+
+#writingDiag { display: block; }
+
+.wd-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 16px;
+}
+@media (max-width: 860px) { .wd-kpis { grid-template-columns: repeat(2, 1fr); } }
+.wd-kpi {
+  background: var(--surface-2); border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+.wd-kpi .l { font-size: 11px; color: var(--ink-3); letter-spacing: .4px; }
+.wd-kpi .v {
+  font-size: 24px; font-weight: 600; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; line-height: 1.1; margin: 2px 0;
+}
+.wd-kpi .v span { font-size: 13px; color: var(--ink-3); font-weight: 400; margin-left: 2px; }
+.wd-kpi .m { font-size: 10.5px; color: var(--ink-3); }
+
+.wd-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 14px;
+}
+@media (max-width: 980px) { .wd-grid { grid-template-columns: 1fr; } }
+
+.wd-sec {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.wd-sec h4 {
+  margin: 0 0 3px; font-size: 12.5px; font-weight: 600;
+  color: var(--ink); letter-spacing: -.1px;
+}
+.wd-sub { margin: 0 0 12px; font-size: 11px; color: var(--ink-3); }
+
+/* 分布条 */
+.wd-band { margin-bottom: 10px; }
+.wd-band-head {
+  display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px;
+}
+.wd-band-label {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  font-variant-numeric: tabular-nums; min-width: 54px;
+}
+.wd-band-n { font-size: 11.5px; color: var(--ink-2); }
+.wd-band-p {
+  font-size: 11px; color: var(--ink-3); margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.wd-band-bar {
+  height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden;
+}
+.wd-band-fill { height: 100%; border-radius: 4px; transition: width .5s ease; }
+
+/* 分组卡 */
+.wd-group {
+  border-left: 3px solid var(--gc);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.wd-group-head { display: flex; align-items: baseline; gap: 8px; }
+.wd-group-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.wd-group-n {
+  font-size: 11.5px; color: var(--ink-2);
+  padding: 1px 7px; border-radius: 9px; background: var(--surface);
+}
+.wd-group-rule {
+  font-size: 11px; color: var(--ink-3); margin: 3px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.wd-group-focus { font-size: 11.5px; color: var(--ink-2); margin-bottom: 8px; line-height: 1.5; }
+.wd-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.wd-chip {
+  font-size: 11.5px; padding: 2px 8px; border-radius: 10px;
+  background: var(--surface); color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+}
+.wd-empty { font-size: 11.5px; color: var(--ink-3); font-style: italic; }
+
+/* 缺额排行 */
+.wd-gap-row {
+  display: grid; grid-template-columns: 52px 1fr 56px 44px;
+  align-items: center; gap: 8px; margin-bottom: 6px;
+}
+.wd-gap-name {
+  font-size: 12px; color: var(--ink); font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wd-gap-bar {
+  height: 14px; background: var(--surface-2); border-radius: 3px;
+  overflow: hidden; display: block;
+}
+.wd-gap-fill { height: 100%; display: block; border-radius: 3px; }
+.wd-gap-v {
+  font-size: 11.5px; color: var(--ink-2); text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wd-gap-t {
+  font-size: 10.5px; color: var(--ink-3); text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 四项对比 */
+.wd-cmp-row {
+  display: grid; grid-template-columns: 50px 1fr 46px 82px;
+  align-items: center; gap: 8px; margin-bottom: 7px;
+}
+.wd-cmp-name {
+  font-size: 12px; color: var(--ink); font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wd-cmp-bars { display: flex; gap: 5px; align-items: center; }
+.wd-mini { display: inline-flex; align-items: center; gap: 3px; }
+.wd-mini-l { font-size: 10px; color: var(--ink-3); }
+.wd-mini-bar {
+  width: 26px; height: 6px; background: rgba(45,49,66,.07);
+  border-radius: 3px; overflow: hidden; display: inline-block;
+}
+.wd-mini-fill { height: 100%; display: block; border-radius: 3px; }
+.wd-mini-v {
+  font-size: 9.5px; color: var(--ink-3); width: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.wd-cmp-tag {
+  font-size: 10px; color: #fff; padding: 1px 6px;
+  border-radius: 8px; text-align: center; font-weight: 600;
+}
+.wd-cmp-weak {
+  font-size: 10.5px; color: var(--ink-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 抽屉内的个体写作诊断 */
+.wd-student {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: 14px 16px; margin-bottom: 14px;
+}
+.wd-student-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; margin-bottom: 12px;
+}
+.wd-student-group {
+  display: inline-block; color: #fff; font-size: 11.5px; font-weight: 600;
+  padding: 2px 9px; border-radius: 9px; margin-bottom: 4px;
+}
+.wd-student-rule { font-size: 11px; color: var(--ink-3); }
+.wd-student-rate { text-align: right; }
+.wd-student-rate .l { font-size: 11px; color: var(--ink-3); }
+.wd-student-rate .v {
+  font-size: 26px; font-weight: 600; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.wd-student-rate .m { font-size: 11px; color: var(--ink-3); }
+.wd-student-bars { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.wd-sbar { display: grid; grid-template-columns: 38px 1fr 42px; align-items: center; gap: 8px; }
+.wd-sbar-l { font-size: 11.5px; color: var(--ink-2); }
+.wd-sbar-track {
+  height: 8px; background: var(--surface-2); border-radius: 4px;
+  overflow: hidden; display: block;
+}
+.wd-sbar-fill { height: 100%; display: block; border-radius: 4px; }
+.wd-sbar-v {
+  font-size: 11px; color: var(--ink-3); text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wd-student-note {
+  font-size: 12px; line-height: 1.65; color: var(--ink-2);
+  background: var(--surface-2); border-radius: var(--r-sm);
+  padding: 10px 12px;
+}
+.wd-student-note b { color: var(--ink); }
+
+/* ============================================================
+   作文反馈档案样式
+   ============================================================ */
+
+/* ---- 班级反馈闭环面板 ---- */
+#feedbackLoop { display: block; }
+
+.fl-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 16px;
+}
+@media (max-width: 860px) { .fl-kpis { grid-template-columns: repeat(2, 1fr); } }
+.fl-kpi { background: var(--surface-2); border-radius: var(--r-md); padding: 12px 14px; }
+.fl-kpi .l { font-size: 11px; color: var(--ink-3); letter-spacing: .4px; }
+.fl-kpi .v {
+  font-size: 24px; font-weight: 600; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; line-height: 1.1; margin: 2px 0;
+}
+.fl-kpi .v span { font-size: 13px; color: var(--ink-3); font-weight: 400; margin-left: 2px; }
+.fl-kpi .m { font-size: 10.5px; color: var(--ink-3); }
+
+.fl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 980px) { .fl-grid { grid-template-columns: 1fr; } }
+
+.fl-sec {
+  background: var(--surface); border: 1px solid var(--line-soft);
+  border-radius: var(--r-md); padding: 14px 16px;
+}
+.fl-sec h4 { margin: 0 0 3px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.fl-sub { margin: 0 0 12px; font-size: 11px; color: var(--ink-3); }
+
+.fl-dim { margin-bottom: 11px; }
+.fl-dim-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.fl-dim-l { font-size: 12px; font-weight: 600; color: var(--ink); min-width: 30px; }
+.fl-dim-d { font-size: 10.5px; color: var(--ink-3); }
+.fl-dim-v {
+  font-size: 11px; color: var(--ink-2); margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.fl-dim-bar {
+  height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden;
+}
+.fl-dim-fill {
+  height: 100%; display: block; border-radius: 4px;
+  background: linear-gradient(90deg, var(--tier-c), var(--tier-b));
+}
+.fl-concl {
+  margin-top: 12px; font-size: 11.5px; line-height: 1.6; color: var(--ink-2);
+  background: var(--surface-2); border-radius: var(--r-sm); padding: 10px 12px;
+}
+.fl-concl b { color: var(--ink); }
+
+.fl-loop {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; margin-bottom: 14px; padding: 12px 10px;
+  background: var(--surface-2); border-radius: var(--r-sm);
+}
+.fl-loop-step { text-align: center; flex: 1; }
+.fl-loop-n {
+  font-size: 22px; font-weight: 600; color: var(--ink);
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+.fl-loop-l { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+.fl-loop-arrow { font-size: 15px; color: var(--ink-3); }
+
+.fl-loop-bars { display: flex; flex-direction: column; gap: 7px; }
+.fl-lb { display: grid; grid-template-columns: 62px 1fr 40px; align-items: center; gap: 8px; }
+.fl-lb-l { font-size: 11.5px; color: var(--ink-2); }
+.fl-lb-track {
+  height: 7px; background: rgba(45,49,66,.06); border-radius: 4px;
+  overflow: hidden; display: block;
+}
+.fl-lb-fill { height: 100%; display: block; border-radius: 4px; background: var(--tier-a); }
+.fl-lb-v {
+  font-size: 11px; color: var(--ink-3); text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 个体: 作文记录 ---- */
+.wf-add {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wf-add-hint { font-size: 11px; color: var(--ink-3); }
+
+.wf-list { display: flex; flex-direction: column; gap: 10px; }
+
+.wf-item {
+  background: var(--surface); border: 1px solid var(--line-soft);
+  border-radius: var(--r-md); padding: 12px 14px;
+}
+.wf-head {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.wf-type {
+  font-size: 10.5px; color: #fff; padding: 2px 8px;
+  border-radius: 9px; font-weight: 600; flex-shrink: 0;
+}
+.wf-title {
+  font-size: 12.5px; color: var(--ink); font-weight: 500;
+  flex: 1; min-width: 100px;
+}
+.wf-date { font-size: 11px; color: var(--ink-3); }
+.wf-score {
+  font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums;
+  display: flex; align-items: baseline; gap: 5px;
+}
+.wf-score b { font-size: 15px; color: var(--ink); font-weight: 600; }
+.wf-gain {
+  font-size: 10.5px; padding: 1px 6px; border-radius: 8px; font-weight: 600;
+}
+.wf-gain.up { background: var(--tier-ap-soft); color: #4A7A60; }
+.wf-gain.down { background: var(--tier-c-soft); color: #8B4F58; }
+.wf-gain.flat { background: var(--surface-2); color: var(--ink-3); }
+
+.wf-dims { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+.wf-dim {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 8px;
+  border: 1px solid var(--line-soft); color: var(--ink-3);
+}
+.wf-dim.has { background: var(--surface-2); color: var(--ink-2); font-weight: 600; }
+.wf-dim.content.has { border-color: var(--tier-c); }
+.wf-dim.structure.has { border-color: var(--tier-b); }
+.wf-dim.language.has { border-color: var(--tier-a); }
+
+.wf-feedback {
+  font-size: 11.5px; line-height: 1.6; color: var(--ink-2);
+  background: var(--surface-2); border-radius: var(--r-sm);
+  padding: 8px 10px; margin-bottom: 8px;
+}
+.wf-feedback b { color: var(--ink); }
+
+.wf-actions { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.wf-action {
+  display: flex; align-items: flex-start; gap: 7px;
+  font-size: 11.5px; color: var(--ink-2); cursor: pointer;
+}
+.wf-action input { margin-top: 3px; accent-color: var(--ink); }
+.wf-action .done { color: var(--ink-3); text-decoration: line-through; }
+
+.wf-rewrite {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding-top: 8px; border-top: 1px solid var(--line-soft);
+}
+.wf-rewrite-check {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--ink-2); cursor: pointer;
+}
+.wf-rewrite-check input { accent-color: var(--ink); }
+.wf-rewrite-score {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--ink-3);
+}
+.wf-rewrite-score input {
+  width: 62px; padding: 4px 7px; text-align: center;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  font: inherit; font-size: 12px; background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.wf-rewrite-score input:focus { outline: none; border-color: var(--ink-3); }
+.wf-del {
+  margin-left: auto; padding: 4px 10px; font-size: 11px;
+  color: var(--ink-3); border-color: var(--line-soft);
+}
+.wf-del:hover { color: #8B4F58; border-color: var(--tier-c); background: var(--surface-2); }
+
 </style>
 </head>
 <body>
@@ -950,6 +1298,22 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
     </div>
   </div>
 
+  <div class="row">
+    <div class="panel draggable" id="panelWriting" data-panel-key="writing" style="grid-column: 1 / -1;">
+      <h2>写作专项诊断 <span class="meta">依据写作得分率自动分层</span></h2>
+      <p class="help">写作得分率 = 写作当前得分 ÷ 25；分组口径与教学方案一致（突破组 ≥80%，提升组 65%-80%，补基组 &lt;65%）</p>
+      <div id="writingDiag"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="panel draggable" id="panelFeedback" data-panel-key="feedback" style="grid-column: 1 / -1;">
+      <h2>「写—反馈—重写」闭环追踪 <span class="meta">反馈覆盖率 · 重写落实率 · 提分幅度</span></h2>
+      <p class="help">写作能力提升依赖循环周期。此处汇总全班作文的反馈质量与重写落实情况</p>
+      <div id="feedbackLoop"></div>
+    </div>
+  </div>
+
   <div class="toolbar">
     <input type="text" class="search" id="searchInput" placeholder="搜索 姓名 / ID / 弱项...">
     <div class="seg" id="tierFilter">
@@ -1016,11 +1380,22 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
     <button data-tab="progress" class="on">学习进度</button>
     <button data-tab="strategy">提升策略</button>
     <button data-tab="note">教师备注</button>
+    <button data-tab="feedback">作文反馈</button>
     <button data-tab="messages">留言板 <span class="badge" id="msgBadge"></span></button>
   </div>
   <div class="d-body">
     <div class="tab-pane on" data-pane="progress">
-      <p style="font-size:12.5px;color:var(--ink-3);margin:0 0 12px;">
+      <p style="font-size:12.5px;color:var(--ink-3);margin:0 0 10px;">
+        写作专项诊断
+      </p>
+      <div id="dWritingDiag"></div>
+
+      <p style="font-size:12.5px;color:var(--ink-3);margin:18px 0 10px;">
+        作文反馈档案
+      </p>
+      <div id="dWritingFeedback"></div>
+
+      <p style="font-size:12.5px;color:var(--ink-3);margin:18px 0 12px;">
         调整每科当前完成度 (0-100%)· 进度条上竖线为该科目标位置
       </p>
       <div id="dProgress"></div>
@@ -1046,6 +1421,10 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
         <ul class="task-list" id="dTasks"></ul>
       </div>
     </div>
+    <div class="tab-pane" data-pane="feedback">
+      <div id="dWritingFeedbackTab"></div>
+    </div>
+
     <div class="tab-pane" data-pane="messages">
       <div id="msgComposeWrap"></div>
       <div id="msgList"></div>
@@ -1076,7 +1455,7 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
 'use strict';
 
 const STORAGE_KEY = 'class_dashboard_v1';
-const ORIGINAL = [{"id": "S01", "name": "何丽", "tier": "B", "score": 123, "target": 131, "vocab": 4643, "vocab_t": 5500, "L_cur": 23, "L_t": 28, "L_max": 30, "R_cur": 31, "R_t": 35, "R_max": 40, "W_cur": 16, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S02", "name": "杨明", "tier": "A", "score": 130, "target": 138, "vocab": 3350, "vocab_t": 5500, "L_cur": 25, "L_t": 30, "L_max": 30, "R_cur": 35, "R_t": 40, "R_max": 40, "W_cur": 20, "W_t": 24, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S03", "name": "王强", "tier": "B", "score": 123, "target": 134, "vocab": 3017, "vocab_t": 5500, "L_cur": 23, "L_t": 29, "L_max": 30, "R_cur": 32, "R_t": 37, "R_max": 40, "W_cur": 17, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S04", "name": "杨洋", "tier": "B", "score": 124, "target": 135, "vocab": 5043, "vocab_t": 5500, "L_cur": 20, "L_t": 25, "L_max": 30, "R_cur": 32, "R_t": 37, "R_max": 40, "W_cur": 16, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S05", "name": "郑磊", "tier": "A", "score": 125, "target": 135, "vocab": 4617, "vocab_t": 5500, "L_cur": 22, "L_t": 27, "L_max": 30, "R_cur": 31, "R_t": 35, "R_max": 40, "W_cur": 19, "W_t": 22, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S06", "name": "王刚", "tier": "A", "score": 129, "target": 140, "vocab": 5227, "vocab_t": 5500, "L_cur": 25, "L_t": 30, "L_max": 30, "R_cur": 33, "R_t": 38, "R_max": 40, "W_cur": 19, "W_t": 22, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S07", "name": "罗洋", "tier": "A+", "score": 144, "target": 150, "vocab": 5373, "vocab_t": 5500, "L_cur": 29, "L_t": 30, "L_max": 30, "R_cur": 37, "R_t": 40, "R_max": 40, "W_cur": 23, "W_t": 25, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S08", "name": "黄涛", "tier": "B", "score": 122, "target": 133, "vocab": 3406, "vocab_t": 5500, "L_cur": 20, "L_t": 26, "L_max": 30, "R_cur": 30, "R_t": 34, "R_max": 40, "W_cur": 20, "W_t": 24, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S09", "name": "刘平", "tier": "B", "score": 122, "target": 130, "vocab": 3665, "vocab_t": 5500, "L_cur": 23, "L_t": 28, "L_max": 30, "R_cur": 31, "R_t": 35, "R_max": 40, "W_cur": 17, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S10", "name": "李娜", "tier": "B", "score": 111, "target": 120, "vocab": 3417, "vocab_t": 5500, "L_cur": 18, "L_t": 24, "L_max": 30, "R_cur": 24, "R_t": 28, "R_max": 40, "W_cur": 14, "W_t": 18, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S11", "name": "孙艳", "tier": "A", "score": 129, "target": 138, "vocab": 2907, "vocab_t": 5500, "L_cur": 24, "L_t": 30, "L_max": 30, "R_cur": 35, "R_t": 39, "R_max": 40, "W_cur": 18, "W_t": 22, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S12", "name": "吴军", "tier": "B", "score": 110, "target": 118, "vocab": 3708, "vocab_t": 5500, "L_cur": 17, "L_t": 22, "L_max": 30, "R_cur": 26, "R_t": 30, "R_max": 40, "W_cur": 16, "W_t": 19, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S13", "name": "张静", "tier": "B", "score": 122, "target": 132, "vocab": 3649, "vocab_t": 5500, "L_cur": 21, "L_t": 27, "L_max": 30, "R_cur": 29, "R_t": 34, "R_max": 40, "W_cur": 19, "W_t": 23, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S14", "name": "吴勇", "tier": "A", "score": 131, "target": 142, "vocab": 4124, "vocab_t": 5500, "L_cur": 27, "L_t": 30, "L_max": 30, "R_cur": 33, "R_t": 38, "R_max": 40, "W_cur": 19, "W_t": 22, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S15", "name": "朱军", "tier": "A", "score": 131, "target": 140, "vocab": 2833, "vocab_t": 5500, "L_cur": 23, "L_t": 28, "L_max": 30, "R_cur": 31, "R_t": 36, "R_max": 40, "W_cur": 18, "W_t": 21, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S16", "name": "吴娜", "tier": "B", "score": 124, "target": 135, "vocab": 3863, "vocab_t": 5500, "L_cur": 22, "L_t": 28, "L_max": 30, "R_cur": 30, "R_t": 35, "R_max": 40, "W_cur": 18, "W_t": 22, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S17", "name": "郑勇", "tier": "A", "score": 127, "target": 137, "vocab": 3137, "vocab_t": 5500, "L_cur": 20, "L_t": 26, "L_max": 30, "R_cur": 31, "R_t": 36, "R_max": 40, "W_cur": 19, "W_t": 23, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S18", "name": "刘强", "tier": "B", "score": 124, "target": 135, "vocab": 4279, "vocab_t": 5500, "L_cur": 23, "L_t": 29, "L_max": 30, "R_cur": 32, "R_t": 37, "R_max": 40, "W_cur": 16, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S19", "name": "吴超", "tier": "C", "score": 108, "target": 117, "vocab": 4610, "vocab_t": 5500, "L_cur": 16, "L_t": 21, "L_max": 30, "R_cur": 26, "R_t": 30, "R_max": 40, "W_cur": 13, "W_t": 17, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S20", "name": "马勇", "tier": "A", "score": 132, "target": 143, "vocab": 4256, "vocab_t": 5500, "L_cur": 23, "L_t": 29, "L_max": 30, "R_cur": 33, "R_t": 37, "R_max": 40, "W_cur": 18, "W_t": 21, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S21", "name": "孙静", "tier": "B", "score": 110, "target": 118, "vocab": 3215, "vocab_t": 5500, "L_cur": 19, "L_t": 24, "L_max": 30, "R_cur": 27, "R_t": 31, "R_max": 40, "W_cur": 17, "W_t": 20, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S22", "name": "徐秀英", "tier": "B", "score": 111, "target": 119, "vocab": 4401, "vocab_t": 5500, "L_cur": 16, "L_t": 22, "L_max": 30, "R_cur": 25, "R_t": 29, "R_max": 40, "W_cur": 13, "W_t": 16, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S23", "name": "李勇", "tier": "B", "score": 124, "target": 133, "vocab": 2976, "vocab_t": 5500, "L_cur": 22, "L_t": 28, "L_max": 30, "R_cur": 28, "R_t": 32, "R_max": 40, "W_cur": 19, "W_t": 22, "W_max": 25, "weakness": "Reading", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S24", "name": "高涛", "tier": "B", "score": 121, "target": 129, "vocab": 4011, "vocab_t": 5500, "L_cur": 23, "L_t": 28, "L_max": 30, "R_cur": 31, "R_t": 35, "R_max": 40, "W_cur": 16, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S25", "name": "朱平", "tier": "A", "score": 128, "target": 136, "vocab": 3215, "vocab_t": 5500, "L_cur": 23, "L_t": 28, "L_max": 30, "R_cur": 28, "R_t": 33, "R_max": 40, "W_cur": 17, "W_t": 21, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S26", "name": "吴杰", "tier": "C", "score": 109, "target": 117, "vocab": 4261, "vocab_t": 5500, "L_cur": 17, "L_t": 22, "L_max": 30, "R_cur": 25, "R_t": 29, "R_max": 40, "W_cur": 14, "W_t": 18, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S27", "name": "吴涛", "tier": "A+", "score": 136, "target": 145, "vocab": 2847, "vocab_t": 5500, "L_cur": 27, "L_t": 30, "L_max": 30, "R_cur": 32, "R_t": 37, "R_max": 40, "W_cur": 21, "W_t": 24, "W_max": 25, "weakness": "Reading", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S28", "name": "胡强", "tier": "B", "score": 123, "target": 134, "vocab": 4829, "vocab_t": 5500, "L_cur": 20, "L_t": 25, "L_max": 30, "R_cur": 30, "R_t": 34, "R_max": 40, "W_cur": 18, "W_t": 21, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S29", "name": "王芳", "tier": "B", "score": 121, "target": 130, "vocab": 3784, "vocab_t": 5500, "L_cur": 22, "L_t": 27, "L_max": 30, "R_cur": 29, "R_t": 33, "R_max": 40, "W_cur": 20, "W_t": 24, "W_max": 25, "weakness": "Reading", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S30", "name": "胡涛", "tier": "B", "score": 114, "target": 122, "vocab": 4782, "vocab_t": 5500, "L_cur": 15, "L_t": 20, "L_max": 30, "R_cur": 24, "R_t": 29, "R_max": 40, "W_cur": 13, "W_t": 16, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S31", "name": "吴秀英", "tier": "A", "score": 129, "target": 138, "vocab": 4830, "vocab_t": 5500, "L_cur": 22, "L_t": 28, "L_max": 30, "R_cur": 30, "R_t": 34, "R_max": 40, "W_cur": 20, "W_t": 23, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S32", "name": "张伟", "tier": "A", "score": 125, "target": 136, "vocab": 3827, "vocab_t": 5500, "L_cur": 24, "L_t": 29, "L_max": 30, "R_cur": 29, "R_t": 33, "R_max": 40, "W_cur": 16, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S33", "name": "林强", "tier": "B", "score": 114, "target": 124, "vocab": 4371, "vocab_t": 5500, "L_cur": 18, "L_t": 24, "L_max": 30, "R_cur": 24, "R_t": 29, "R_max": 40, "W_cur": 14, "W_t": 17, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S34", "name": "杨丽", "tier": "B", "score": 114, "target": 125, "vocab": 5076, "vocab_t": 5500, "L_cur": 16, "L_t": 21, "L_max": 30, "R_cur": 24, "R_t": 28, "R_max": 40, "W_cur": 13, "W_t": 16, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S35", "name": "马涛", "tier": "B", "score": 123, "target": 132, "vocab": 3299, "vocab_t": 5500, "L_cur": 24, "L_t": 30, "L_max": 30, "R_cur": 30, "R_t": 35, "R_max": 40, "W_cur": 18, "W_t": 22, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S36", "name": "高娜", "tier": "B", "score": 122, "target": 131, "vocab": 3327, "vocab_t": 5500, "L_cur": 20, "L_t": 25, "L_max": 30, "R_cur": 32, "R_t": 37, "R_max": 40, "W_cur": 16, "W_t": 20, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S37", "name": "徐娟", "tier": "B", "score": 111, "target": 120, "vocab": 4492, "vocab_t": 5500, "L_cur": 17, "L_t": 22, "L_max": 30, "R_cur": 26, "R_t": 31, "R_max": 40, "W_cur": 16, "W_t": 19, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S38", "name": "陈娟", "tier": "B", "score": 124, "target": 132, "vocab": 4376, "vocab_t": 5500, "L_cur": 23, "L_t": 29, "L_max": 30, "R_cur": 31, "R_t": 35, "R_max": 40, "W_cur": 19, "W_t": 23, "W_max": 25, "weakness": "Writing", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S39", "name": "高刚", "tier": "B", "score": 121, "target": 131, "vocab": 3930, "vocab_t": 5500, "L_cur": 21, "L_t": 26, "L_max": 30, "R_cur": 32, "R_t": 36, "R_max": 40, "W_cur": 18, "W_t": 22, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S40", "name": "郑涛", "tier": "B", "score": 121, "target": 132, "vocab": 5217, "vocab_t": 5500, "L_cur": 21, "L_t": 26, "L_max": 30, "R_cur": 30, "R_t": 35, "R_max": 40, "W_cur": 19, "W_t": 22, "W_max": 25, "weakness": "Listening", "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}];
+const ORIGINAL = [{"id": "S01", "name": "何丽", "tier": "B", "score": 123, "target": 131, "vocab": 4643, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W01", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 28, "R_cur": 31, "R_t": 35, "W_cur": 16, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S02", "name": "杨明", "tier": "A", "score": 130, "target": 138, "vocab": 3350, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W02", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 18, "max": 25, "dims": {"content": 0, "structure": 1, "language": 1}, "feedback": "整体不错，可在细节描写与情节说服力上再打磨。", "actions": [{"text": "为情节增加一处细节描写以增强说服力", "done": false}, {"text": "尝试一个更具个人风格的表达方式", "done": false}], "rewrite": {"done": true, "score": 20}, "prevScore": 18}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 25, "L_t": 30, "R_cur": 35, "R_t": 40, "W_cur": 20, "W_t": 24, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S03", "name": "王强", "tier": "B", "score": 123, "target": 134, "vocab": 3017, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W03", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 15, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 17}, "prevScore": 15}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 29, "R_cur": 32, "R_t": 37, "W_cur": 17, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S04", "name": "杨洋", "tier": "B", "score": 124, "target": 135, "vocab": 5043, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W04", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 20, "L_t": 25, "R_cur": 32, "R_t": 37, "W_cur": 16, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S05", "name": "郑磊", "tier": "A", "score": 125, "target": 135, "vocab": 4617, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W05", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 22, "L_t": 27, "R_cur": 31, "R_t": 35, "W_cur": 19, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S06", "name": "王刚", "tier": "A", "score": 129, "target": 140, "vocab": 5227, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W06", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 25, "L_t": 30, "R_cur": 33, "R_t": 38, "W_cur": 19, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S07", "name": "罗洋", "tier": "A+", "score": 144, "target": 150, "vocab": 5373, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W07", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 21, "max": 25, "dims": {"content": 0, "structure": 1, "language": 1}, "feedback": "整体不错，可在细节描写与情节说服力上再打磨。", "actions": [{"text": "为情节增加一处细节描写以增强说服力", "done": false}, {"text": "尝试一个更具个人风格的表达方式", "done": false}], "rewrite": {"done": true, "score": 23}, "prevScore": 21}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 29, "L_t": 30, "R_cur": 37, "R_t": 40, "W_cur": 23, "W_t": 25, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S08", "name": "黄涛", "tier": "B", "score": 122, "target": 133, "vocab": 3406, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W08", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 18, "max": 25, "dims": {"content": 0, "structure": 1, "language": 1}, "feedback": "整体不错，可在细节描写与情节说服力上再打磨。", "actions": [{"text": "为情节增加一处细节描写以增强说服力", "done": false}, {"text": "尝试一个更具个人风格的表达方式", "done": false}], "rewrite": {"done": true, "score": 20}, "prevScore": 18}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 20, "L_t": 26, "R_cur": 30, "R_t": 34, "W_cur": 20, "W_t": 24, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S09", "name": "刘平", "tier": "B", "score": 122, "target": 130, "vocab": 3665, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W09", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 15, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 17}, "prevScore": 15}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 28, "R_cur": 31, "R_t": 35, "W_cur": 17, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S10", "name": "李娜", "tier": "B", "score": 111, "target": 120, "vocab": 3417, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W10", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 12, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 12}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 18, "L_t": 24, "R_cur": 24, "R_t": 28, "W_cur": 14, "W_t": 18, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S11", "name": "孙艳", "tier": "A", "score": 129, "target": 138, "vocab": 2907, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W11", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 24, "L_t": 30, "R_cur": 35, "R_t": 39, "W_cur": 18, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S12", "name": "吴军", "tier": "B", "score": 110, "target": 118, "vocab": 3708, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W12", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 17, "L_t": 22, "R_cur": 26, "R_t": 30, "W_cur": 16, "W_t": 19, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S13", "name": "张静", "tier": "B", "score": 122, "target": 132, "vocab": 3649, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W13", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 21, "L_t": 27, "R_cur": 29, "R_t": 34, "W_cur": 19, "W_t": 23, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S14", "name": "吴勇", "tier": "A", "score": 131, "target": 142, "vocab": 4124, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W14", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 27, "L_t": 30, "R_cur": 33, "R_t": 38, "W_cur": 19, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S15", "name": "朱军", "tier": "A", "score": 131, "target": 140, "vocab": 2833, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W15", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 28, "R_cur": 31, "R_t": 36, "W_cur": 18, "W_t": 21, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S16", "name": "吴娜", "tier": "B", "score": 124, "target": 135, "vocab": 3863, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W16", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 22, "L_t": 28, "R_cur": 30, "R_t": 35, "W_cur": 18, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S17", "name": "郑勇", "tier": "A", "score": 127, "target": 137, "vocab": 3137, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W17", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 20, "L_t": 26, "R_cur": 31, "R_t": 36, "W_cur": 19, "W_t": 23, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S18", "name": "刘强", "tier": "B", "score": 124, "target": 135, "vocab": 4279, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W18", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 29, "R_cur": 32, "R_t": 37, "W_cur": 16, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S19", "name": "吴超", "tier": "C", "score": 108, "target": 117, "vocab": 4610, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W19", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 11, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 11}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 16, "L_t": 21, "R_cur": 26, "R_t": 30, "W_cur": 13, "W_t": 17, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S20", "name": "马勇", "tier": "A", "score": 132, "target": 143, "vocab": 4256, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W20", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 29, "R_cur": 33, "R_t": 37, "W_cur": 18, "W_t": 21, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S21", "name": "孙静", "tier": "B", "score": 110, "target": 118, "vocab": 3215, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W21", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 15, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 17}, "prevScore": 15}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 19, "L_t": 24, "R_cur": 27, "R_t": 31, "W_cur": 17, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S22", "name": "徐秀英", "tier": "B", "score": 111, "target": 119, "vocab": 4401, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W22", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 11, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 11}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 16, "L_t": 22, "R_cur": 25, "R_t": 29, "W_cur": 13, "W_t": 16, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S23", "name": "李勇", "tier": "B", "score": 124, "target": 133, "vocab": 2976, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W23", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Reading", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 22, "L_t": 28, "R_cur": 28, "R_t": 32, "W_cur": 19, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S24", "name": "高涛", "tier": "B", "score": 121, "target": 129, "vocab": 4011, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W24", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 28, "R_cur": 31, "R_t": 35, "W_cur": 16, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S25", "name": "朱平", "tier": "A", "score": 128, "target": 136, "vocab": 3215, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W25", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 15, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 17}, "prevScore": 15}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 28, "R_cur": 28, "R_t": 33, "W_cur": 17, "W_t": 21, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S26", "name": "吴杰", "tier": "C", "score": 109, "target": 117, "vocab": 4261, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W26", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 12, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 12}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 17, "L_t": 22, "R_cur": 25, "R_t": 29, "W_cur": 14, "W_t": 18, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S27", "name": "吴涛", "tier": "A+", "score": 136, "target": 145, "vocab": 2847, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W27", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 19, "max": 25, "dims": {"content": 0, "structure": 1, "language": 1}, "feedback": "整体不错，可在细节描写与情节说服力上再打磨。", "actions": [{"text": "为情节增加一处细节描写以增强说服力", "done": false}, {"text": "尝试一个更具个人风格的表达方式", "done": false}], "rewrite": {"done": true, "score": 21}, "prevScore": 19}], "weakness": "Reading", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 27, "L_t": 30, "R_cur": 32, "R_t": 37, "W_cur": 21, "W_t": 24, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S28", "name": "胡强", "tier": "B", "score": 123, "target": 134, "vocab": 4829, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W28", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 20, "L_t": 25, "R_cur": 30, "R_t": 34, "W_cur": 18, "W_t": 21, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S29", "name": "王芳", "tier": "B", "score": 121, "target": 130, "vocab": 3784, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W29", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 18, "max": 25, "dims": {"content": 0, "structure": 1, "language": 1}, "feedback": "整体不错，可在细节描写与情节说服力上再打磨。", "actions": [{"text": "为情节增加一处细节描写以增强说服力", "done": false}, {"text": "尝试一个更具个人风格的表达方式", "done": false}], "rewrite": {"done": true, "score": 20}, "prevScore": 18}], "weakness": "Reading", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 22, "L_t": 27, "R_cur": 29, "R_t": 33, "W_cur": 20, "W_t": 24, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S30", "name": "胡涛", "tier": "B", "score": 114, "target": 122, "vocab": 4782, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W30", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 11, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 11}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 15, "L_t": 20, "R_cur": 24, "R_t": 29, "W_cur": 13, "W_t": 16, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S31", "name": "吴秀英", "tier": "A", "score": 129, "target": 138, "vocab": 4830, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W31", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 18, "max": 25, "dims": {"content": 0, "structure": 1, "language": 1}, "feedback": "整体不错，可在细节描写与情节说服力上再打磨。", "actions": [{"text": "为情节增加一处细节描写以增强说服力", "done": false}, {"text": "尝试一个更具个人风格的表达方式", "done": false}], "rewrite": {"done": true, "score": 20}, "prevScore": 18}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 22, "L_t": 28, "R_cur": 30, "R_t": 34, "W_cur": 20, "W_t": 23, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S32", "name": "张伟", "tier": "A", "score": 125, "target": 136, "vocab": 3827, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W32", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 24, "L_t": 29, "R_cur": 29, "R_t": 33, "W_cur": 16, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S33", "name": "林强", "tier": "B", "score": 114, "target": 124, "vocab": 4371, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W33", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 12, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 12}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 18, "L_t": 24, "R_cur": 24, "R_t": 29, "W_cur": 14, "W_t": 17, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S34", "name": "杨丽", "tier": "B", "score": 114, "target": 125, "vocab": 5076, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W34", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 11, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 11}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 16, "L_t": 21, "R_cur": 24, "R_t": 28, "W_cur": 13, "W_t": 16, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S35", "name": "马涛", "tier": "B", "score": 123, "target": 132, "vocab": 3299, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W35", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 24, "L_t": 30, "R_cur": 30, "R_t": 35, "W_cur": 18, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S36", "name": "高娜", "tier": "B", "score": 122, "target": 131, "vocab": 3327, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W36", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 20, "L_t": 25, "R_cur": 32, "R_t": 37, "W_cur": 16, "W_t": 20, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S37", "name": "徐娟", "tier": "B", "score": 111, "target": 120, "vocab": 4492, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W37", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 14, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "结构完整但衔接偏单一，建议换用不同的连接手段；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": false}], "rewrite": {"done": false, "score": null}, "prevScore": 14}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 17, "L_t": 22, "R_cur": 26, "R_t": 31, "W_cur": 16, "W_t": 19, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S38", "name": "陈娟", "tier": "B", "score": 124, "target": 132, "vocab": 4376, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W38", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Writing", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 23, "L_t": 29, "R_cur": 31, "R_t": 35, "W_cur": 19, "W_t": 23, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S39", "name": "高刚", "tier": "B", "score": 121, "target": 131, "vocab": 3930, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W39", "date": "2026-10-20", "type": "application", "title": "有关校园志愿服务的英文短文", "score": 16, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 18}, "prevScore": 16}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 21, "L_t": 26, "R_cur": 32, "R_t": 36, "W_cur": 18, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}, {"id": "S40", "name": "郑涛", "tier": "B", "score": 121, "target": 132, "vocab": 5217, "vocab_t": 5500, "Lm": 30, "Rm": 40, "Wm": 25, "writings": [{"id": "W40", "date": "2026-10-20", "type": "continuation", "title": "读后续写：The Last Leaf", "score": 17, "max": 25, "dims": {"content": 1, "structure": 1, "language": 0}, "feedback": "亮点句型储备不足，试着把 2 个基础句改写为复合句；", "actions": [{"text": "用至少 3 个不同的衔接手段改写第二段", "done": false}, {"text": "把 2 个基础句升级为复合句", "done": true}], "rewrite": {"done": true, "score": 19}, "prevScore": 17}], "weakness": "Listening", "W_max": 25, "R_max": 40, "L_max": 30, "L_cur": 21, "L_t": 26, "R_cur": 30, "R_t": 35, "W_cur": 19, "W_t": 22, "progress_L": 0, "progress_R": 0, "progress_W": 0, "progress_V": 0, "note": ""}];
 let STUDENTS = loadStudents();
 
 function loadStudents() {
@@ -1120,6 +1499,8 @@ const STRATEGIES = {
 
 function render() {
   const scoped = visibleStudents();
+  renderWritingDiag(scoped);
+  renderFeedbackLoop(scoped);
   renderScopedKPI(scoped);
   renderScopedDist(scoped);
   renderScopedSubj(scoped);
@@ -1553,6 +1934,9 @@ function openDrawer(s) {
     </div>
   `;
 
+  renderStudentWritingDiag(s);
+  renderWritingFeedback(s);
+  renderWritingFeedbackTab(s);
   renderDrawerProgress(s);
   renderDrawerStrategy(s);
   renderDrawerNote(s);
@@ -1746,6 +2130,12 @@ document.querySelectorAll('.d-tabs button').forEach(b => {
     b.classList.add('on');
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('on'));
     document.querySelector(`.tab-pane[data-pane="${b.dataset.tab}"]`).classList.add('on');
+    // 作文反馈 Tab 在切换时刷新(数据可能已在别处修改)
+    if (b.dataset.tab === 'feedback') {
+      const sid = document.getElementById('drawer').dataset.sid;
+      const stu = STUDENTS.find(s => s.id === sid);
+      if (stu) renderWritingFeedbackTab(stu);
+    }
   });
 });
 
@@ -1967,7 +2357,7 @@ const SHARED_KEY  = 'class_dashboard_shared_v1';
 
 const DEFAULT_PREFS = {
   panels: {
-    kpi: true, dist: true, subj: true, weak: true, classProg: true, roster: true
+    kpi: true, dist: true, subj: true, weak: true, classProg: true, roster: true, writing: true, feedback: true
   },
   theme: 'warm',
   density: 'normal',
@@ -2247,7 +2637,8 @@ function openSettings() {
   ];
   const panelLabels = {
     kpi:'KPI 数字条', dist:'分数段分布', subj:'四项分项达标率',
-    weak:'弱项分布', classProg:'本周班级进度', roster:'学生名单表'
+    weak:'弱项分布', classProg:'本周班级进度', trend:'12 周进度趋势',
+    writing:'写作专项诊断', feedback:'反馈闭环追踪', roster:'学生名单表'
   };
   body.innerHTML = `
     <div class="set-group">
@@ -2443,6 +2834,8 @@ function refresh() {
   renderScopedWeak(scoped);
   renderScopedClassProg(scoped);
   renderTrend(scoped);
+  renderWritingDiag(scoped);
+  renderFeedbackLoop(scoped);
   renderRoster();
   applyNamePrivacy();
   updateMsgBadge();
@@ -2565,7 +2958,7 @@ function messagesFor(studentId) {
 
 /* ---------- 4. 面板顺序 ---------- */
 const PANEL_ORDER_KEY = 'class_dashboard_panel_order_v1';
-const PANEL_KEYS = ['kpi','dist','subj','weak','classProg','trend','roster'];
+const PANEL_KEYS = ['kpi','dist','subj','weak','classProg','trend','writing','feedback','roster'];
 function loadPanelOrder() {
   try {
     const raw = localStorage.getItem(PANEL_ORDER_KEY);
@@ -2680,6 +3073,8 @@ function applyPanelOrder() {
     weak: 'panelWeak',
     classProg: 'panelClassProg',
     trend: 'panelTrend',
+    writing: 'panelWriting',
+    feedback: 'panelFeedback',
     roster: 'rosterSection',
   };
   // row 结构较复杂,这里只保证 rosterSection 排最后,其余保持
@@ -2805,6 +3200,8 @@ function initPanelDrag() {
     { key:'weak',     el: document.getElementById('panelWeak') },
     { key:'classProg',el: document.getElementById('panelClassProg') },
     { key:'trend',    el: document.getElementById('panelTrend') },
+    { key:'writing',  el: document.getElementById('panelWriting') },
+    { key:'feedback', el: document.getElementById('panelFeedback') },
   ].filter(c => c.el);
 
   if (!containers.length) return;
@@ -2891,6 +3288,603 @@ function renderPanelOrderList(body) {
       toast('顺序已更新');
     };
   });
+}
+
+/* ============================================================
+   写作诊断面板 —— 让方案里的"写作诊断"真正可计算、可视化、可分组
+   指标口径(与教学方案一致):
+     写作得分率 = 写作当前得分 / 写作满分 (25)
+     写作缺额   = 写作目标得分 - 写作当前得分
+     四项得分率 = 听/读/写/词 各自的 当前/目标
+     分组依据:
+       突破组  写作得分率 >= 80%
+       提升组  65% <= 写作得分率 < 80%
+       补基组  写作得分率 < 65%
+   ============================================================ */
+
+const W_GROUPS = {
+  breakthrough: { key:'breakthrough', label:'突破组', color:'var(--tier-ap)',
+                   desc:'写作得分率 ≥80%', focus:'亮点句式升级、情节说服力、细节层次、语言风格个性化' },
+  improve:      { key:'improve', label:'提升组', color:'var(--tier-a)',
+                   desc:'65% ≤ 写作得分率 < 80%', focus:'审题不偏题、结构完整、衔接多样、高级词块替换' },
+  support:      { key:'support', label:'补基组', color:'var(--tier-b)',
+                   desc:'写作得分率 < 65%', focus:'基础句型写准、高频词块积累、要点不遗漏、书写规范' },
+};
+
+function wRate(s) {
+  const mx = s.W_max || 25;
+  return mx ? Math.max(0, Math.min(100, s.W_cur / mx * 100)) : 0;
+}
+function wGap(s) {
+  return (s.W_t || 0) - (s.W_cur || 0);
+}
+function subRate(s, curKey, maxKey) {
+  const mx = s[maxKey] || 0;
+  return mx ? Math.max(0, Math.min(100, s[curKey] / mx * 100)) : 0;
+}
+function writingGroup(s) {
+  const r = wRate(s);
+  if (r >= 80) return 'breakthrough';
+  if (r >= 65) return 'improve';
+  return 'support';
+}
+function fourRates(s) {
+  return {
+    L: subRate(s, 'L_cur', 'L_max'),
+    R: subRate(s, 'R_cur', 'R_max'),
+    W: wRate(s),
+    V: subRate(s, 'vocab', 'vocab_t') || (s.vocab / 5500 * 100),
+  };
+}
+function weakestSubject(s) {
+  const r = fourRates(s);
+  const map = { L:'听力', R:'阅读', W:'写作', V:'词汇' };
+  let worst = 'W', min = r.W;
+  Object.keys(r).forEach(k => { if (r[k] < min) { min = r[k]; worst = k; } });
+  return { key: worst, label: map[worst], rate: min };
+}
+
+/* ---------- 主渲染 ---------- */
+function renderWritingDiag(list) {
+  const el = document.getElementById('writingDiag');
+  if (!el) return;
+  if (!list.length) { el.innerHTML = '<div class="empty">暂无可分析的学生</div>'; return; }
+
+  const rates = list.map(wRate);
+  const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+  const avgGap = list.reduce((a, s) => a + wGap(s), 0) / list.length;
+  const gaps = list.map(wGap);
+
+  // 四档分布
+  const bands = [
+    { lo: 0,  hi: 50,  label: '<50%',    group:'support' },
+    { lo: 50, hi: 65,  label: '50-65%',  group:'support' },
+    { lo: 65, hi: 80,  label: '65-80%',  group:'improve' },
+    { lo: 80, hi: 101, label: '≥80%',    group:'breakthrough' },
+  ];
+  const bandCount = bands.map(b => list.filter(s => {
+    const r = wRate(s); return r >= b.lo && r < b.hi;
+  }).length);
+
+  // 分组
+  const groups = {};
+  Object.keys(W_GROUPS).forEach(k => groups[k] = list.filter(s => writingGroup(s) === k));
+
+  // 写作是否为该生四项中最弱
+  const wIsWeakest = list.filter(s => weakestSubject(s).key === 'W').length;
+
+  // 相关系数(写作得分率 vs 总分得分率)
+  const corr = pearson(list.map(s => wRate(s)), list.map(s => s.score / 150 * 100));
+
+  // ---------- 模块 1: 核心指标 + 分布 ----------
+  const distHtml = bands.map((b, i) => {
+    const g = W_GROUPS[b.group];
+    const pct = bandCount[i] / list.length * 100;
+    return `
+      <div class="wd-band">
+        <div class="wd-band-head">
+          <span class="wd-band-label">${b.label}</span>
+          <span class="wd-band-n">${bandCount[i]} 人</span>
+          <span class="wd-band-p">${pct.toFixed(0)}%</span>
+        </div>
+        <div class="wd-band-bar"><div class="wd-band-fill" style="width:${pct.toFixed(0)}%;background:${g.color}"></div></div>
+      </div>`;
+  }).join('');
+
+  // ---------- 模块 2: 三组名单 ----------
+  const groupHtml = Object.keys(W_GROUPS).map(k => {
+    const g = W_GROUPS[k];
+    const members = groups[k];
+    const names = members.length
+      ? members.map(s => `<span class="wd-chip" title="总分${s.score} · 写作${s.W_cur}/${s.W_max} (${wRate(s).toFixed(0)}%)">${s.name}</span>`).join('')
+      : '<span class="wd-empty">本组暂无学生</span>';
+    return `
+      <div class="wd-group" style="--gc:${g.color}">
+        <div class="wd-group-head">
+          <span class="wd-group-name">${g.label}</span>
+          <span class="wd-group-n">${members.length} 人</span>
+        </div>
+        <div class="wd-group-rule">${g.desc}</div>
+        <div class="wd-group-focus">${g.focus}</div>
+        <div class="wd-chips">${names}</div>
+      </div>`;
+  }).join('');
+
+  // ---------- 模块 3: 写作缺额排行 ----------
+  const gapList = [...list].sort((a, b) => wGap(b) - wGap(a)).slice(0, 12);
+  const maxGap = Math.max(...gapList.map(wGap), 1);
+  const gapHtml = gapList.map(s => `
+    <div class="wd-gap-row">
+      <span class="wd-gap-name">${s.name}</span>
+      <span class="wd-gap-bar"><span class="wd-gap-fill" style="width:${(wGap(s)/maxGap*100).toFixed(0)}%;background:${W_GROUPS[writingGroup(s)].color}"></span></span>
+      <span class="wd-gap-v">缺 ${wGap(s)} 分</span>
+      <span class="wd-gap-t">${s.W_cur}/${s.W_t}</span>
+    </div>`).join('');
+
+  // ---------- 模块 4: 四项对比(找出写作短板者) ----------
+  const cmpList = [...list].sort((a, b) => wRate(a) - wRate(b)).slice(0, 12);
+  const cmpHtml = cmpList.map(s => {
+    const r = fourRates(s);
+    const bars = [
+      { k:'L', l:'听', v:r.L, c:'var(--sub-L)' },
+      { k:'R', l:'读', v:r.R, c:'var(--sub-R)' },
+      { k:'W', l:'写', v:r.W, c:'var(--sub-W)' },
+      { k:'V', l:'词', v:r.V, c:'var(--sub-V)' },
+    ].map(b => `
+      <span class="wd-mini" title="${b.l} ${b.v.toFixed(0)}%">
+        <span class="wd-mini-l">${b.l}</span>
+        <span class="wd-mini-bar"><span class="wd-mini-fill" style="width:${b.v.toFixed(0)}%;background:${b.c}"></span></span>
+        <span class="wd-mini-v">${b.v.toFixed(0)}</span>
+      </span>`).join('');
+    const weakest = weakestSubject(s);
+    return `
+      <div class="wd-cmp-row">
+        <span class="wd-cmp-name">${s.name}</span>
+        <span class="wd-cmp-bars">${bars}</span>
+        <span class="wd-cmp-tag" style="background:${W_GROUPS[writingGroup(s)].color}">${W_GROUPS[writingGroup(s)].label}</span>
+        <span class="wd-cmp-weak">最弱：${weakest.label} ${weakest.rate.toFixed(0)}%</span>
+      </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <!-- 核心指标 -->
+    <div class="wd-kpis">
+      <div class="wd-kpi"><div class="l">写作平均得分率</div><div class="v">${avgRate.toFixed(1)}<span>%</span></div><div class="m">满分 25 分制</div></div>
+      <div class="wd-kpi"><div class="l">人均目标缺额</div><div class="v">${avgGap.toFixed(1)}<span>分</span></div><div class="m">目标 − 当前</div></div>
+      <div class="wd-kpi"><div class="l">写作为最弱项</div><div class="v">${wIsWeakest}<span>/${list.length}</span></div><div class="m">四项中写作最低</div></div>
+      <div class="wd-kpi"><div class="l">与总分相关度</div><div class="v">${corr.toFixed(2)}</div><div class="m">写作得分率 × 总分得分率</div></div>
+    </div>
+
+    <div class="wd-grid">
+      <section class="wd-sec">
+        <h4>写作得分率分布</h4>
+        <p class="wd-sub">按得分率分四档，右侧标注所属提升组</p>
+        <div class="wd-bands">${distHtml}</div>
+      </section>
+
+      <section class="wd-sec">
+        <h4>三项提升组（自动分组）</h4>
+        <p class="wd-sub">依据写作得分率自动划分，与教学方案的分层口径一致</p>
+        <div class="wd-groups">${groupHtml}</div>
+      </section>
+    </div>
+
+    <div class="wd-grid">
+      <section class="wd-sec">
+        <h4>写作目标缺额排行</h4>
+        <p class="wd-sub">按距写作目标的分差排序，条形长度即缺额</p>
+        <div class="wd-gaps">${gapHtml}</div>
+      </section>
+
+      <section class="wd-sec">
+        <h4>四项得分率对比</h4>
+        <p class="wd-sub">每生听 / 读 / 写 / 词 的达成率，识别写作是否为其短板</p>
+        <div class="wd-cmps">${cmpHtml}</div>
+      </section>
+    </div>`;
+}
+
+/* ---------- 个体抽屉里的写作诊断 ---------- */
+function renderStudentWritingDiag(s) {
+  const el = document.getElementById('dWritingDiag');
+  if (!el) return;
+  const r = fourRates(s);
+  const g = W_GROUPS[writingGroup(s)];
+  const weakest = weakestSubject(s);
+  const gap = wGap(s);
+  const all = [r.L, r.R, r.W, r.V];
+  const avg = all.reduce((a, b) => a + b, 0) / all.length;
+
+  el.innerHTML = `
+    <div class="wd-student">
+      <div class="wd-student-top">
+        <div>
+          <div class="wd-student-group" style="background:${g.color}">${g.label}</div>
+          <div class="wd-student-rule">${g.desc}</div>
+        </div>
+        <div class="wd-student-rate">
+          <div class="l">写作得分率</div>
+          <div class="v">${r.W.toFixed(0)}%</div>
+          <div class="m">${s.W_cur}/${s.W_max} 分 · 目标 ${s.W_t} 分${gap>0?` · 缺 ${gap} 分`:' · 已达标'}</div>
+        </div>
+      </div>
+      <div class="wd-student-bars">
+        ${[
+          {l:'听力', v:r.L, c:'var(--sub-L)'},
+          {l:'阅读', v:r.R, c:'var(--sub-R)'},
+          {l:'写作', v:r.W, c:'var(--sub-W)'},
+          {l:'词汇', v:r.V, c:'var(--sub-V)'},
+        ].map(b => `
+          <div class="wd-sbar">
+            <span class="wd-sbar-l">${b.l}</span>
+            <span class="wd-sbar-track"><span class="wd-sbar-fill" style="width:${b.v.toFixed(0)}%;background:${b.c}"></span></span>
+            <span class="wd-sbar-v">${b.v.toFixed(0)}%</span>
+          </div>`).join('')}
+      </div>
+      <div class="wd-student-note">
+        写作得分率 ${r.W.toFixed(0)}%${r.W < avg ? `，低于本人四项均值 ${avg.toFixed(0)}%` : `，高于本人四项均值 ${avg.toFixed(0)}%`}；
+        该生最弱项为<b>${weakest.label}</b>(${weakest.rate.toFixed(0)}%)。
+        本组训练重点：${g.focus}。
+      </div>
+    </div>`;
+}
+
+/* ---------- 相关系数 ---------- */
+function pearson(xs, ys) {
+  const n = xs.length;
+  if (n < 2) return 0;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let cov = 0, vx = 0, vy = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = xs[i] - mx, dy = ys[i] - my;
+    cov += dx * dy; vx += dx * dx; vy += dy * dy;
+  }
+  return (vx && vy) ? cov / Math.sqrt(vx * vy) : 0;
+}
+
+/* ============================================================
+   作文反馈档案 —— 承载教学方案中的「写—反馈—重写」循环
+
+   每篇作文记录:
+     - 基本信息: 日期、题目类型(应用文/读后续写)、题目
+     - 得分与扣分项: 内容/结构/语言 三项分别扣分(对应高考评分标准)
+     - 反馈: 教师评语 + 重点修改建议(可勾选的行动项)
+     - 重写: 是否已按反馈重写、重写后得分、提分幅度
+   班级层面聚合出:
+     - 扣分项分布(哪个维度最常丢分)
+     - 重写落实率与平均提分幅度
+     - 反馈—重写闭环完成情况
+   ============================================================ */
+
+const WRITINGS = {
+  types: {
+    application: { label: '应用文', color: 'var(--tier-a)' },
+    continuation: { label: '读后续写', color: 'var(--tier-ap)' },
+    summary:      { label: '读后简述', color: 'var(--tier-b)' },
+  },
+  dims: {
+    content:  { label: '内容',   desc: '要点完整、主题达成' },
+    structure:{ label: '结构',   desc: '条理清晰、衔接自然' },
+    language: { label: '语言',   desc: '词汇丰富、句式准确' },
+  },
+};
+
+/* ---------- 数据结构 ----------
+   s.writings = [
+     {
+       id: 'W1',
+       date: '2026-10-20',
+       type: 'application',
+       title: '有关校园志愿服务的英文短文',
+       score: 16, max: 25,           // 本篇得分
+       dims: { content: 2, structure: 3, language: 4 },   // 各维度扣分
+       feedback: '结构清晰，但连接词单一；高级句型储备不足。',
+       actions: [                     // 可勾选的修改行动项
+         { text: '用至少 3 个不同的衔接手段改写第二段', done: false },
+         { text: '把 2 个基础句升级为复合句', done: false },
+       ],
+       rewrite: { done: false, score: null },   // 重写后得分
+       prevScore: 16                  // 首稿得分(重写后对比用)
+     }
+   ]
+*/
+
+function ensureWritings(s) {
+  if (!Array.isArray(s.writings)) s.writings = [];
+  s.writings.forEach(w => {
+    if (!w.dims) w.dims = { content: 0, structure: 0, language: 0 };
+    if (!Array.isArray(w.actions)) w.actions = [];
+    if (!w.rewrite) w.rewrite = { done: false, score: null };
+    if (w.prevScore === undefined || w.prevScore === null) w.prevScore = w.score;
+  });
+  return s.writings;
+}
+
+function writingTotalDims(w) {
+  return (w.dims.content || 0) + (w.dims.structure || 0) + (w.dims.language || 0);
+}
+
+/* ---------- 个体: 作文记录列表 ---------- */
+
+function renderWritingFeedbackTab(s) {
+  const el = document.getElementById('dWritingFeedbackTab');
+  if (!el) return;
+  el.innerHTML = '<div id="dWritingFeedback"></div>';
+  renderWritingFeedback(s);
+}
+
+function renderWritingFeedback(s) {
+  const el = document.getElementById('dWritingFeedback');
+  if (!el) return;
+  ensureWritings(s);
+
+  const list = s.writings;
+  const addBtn = `
+    <div class="wf-add">
+      <button class="btn" id="wfAddBtn">+ 记录一篇作文</button>
+      <span class="wf-add-hint">记录得分、扣分项与反馈建议，形成「写—反馈—重写」闭环</span>
+    </div>`;
+
+  if (!list.length) {
+    el.innerHTML = addBtn + '<div class="empty" style="padding:22px">尚无作文记录。点击上方按钮添加第一篇。</div>';
+    bindWfAdd(s);
+    return;
+  }
+
+  const sorted = [...list].sort((a, b) => (a.date < b.date ? 1 : -1));
+
+  const rows = sorted.map(w => {
+    const t = WRITINGS.types[w.type] || WRITINGS.types.application;
+    const gap = w.rewrite.done && w.rewrite.score !== null ? w.rewrite.score - w.prevScore : null;
+    const dimsHtml = Object.keys(WRITINGS.dims).map(k => {
+      const d = WRITINGS.dims[k];
+      const v = w.dims[k] || 0;
+      return `<span class="wf-dim ${k} ${v>0?'has':'zero'}" title="${d.desc}">${d.label} −${v}</span>`;
+    }).join('');
+
+    const actionsHtml = (w.actions || []).map((a, i) => `
+      <label class="wf-action">
+        <input type="checkbox" data-wf-action="${w.id}" data-idx="${i}" ${a.done?'checked':''}>
+        <span class="${a.done?'done':''}">${escapeHtml(a.text)}</span>
+      </label>`).join('');
+
+    return `
+      <div class="wf-item" data-wf="${w.id}">
+        <div class="wf-head">
+          <span class="wf-type" style="background:${t.color}">${t.label}</span>
+          <span class="wf-title">${escapeHtml(w.title || '(未命名)')}</span>
+          <span class="wf-date">${w.date || ''}</span>
+          <span class="wf-score">
+            <b>${w.score}</b>/${w.max}
+            ${gap !== null ? `<span class="wf-gain ${gap>0?'up':gap<0?'down':'flat'}">${gap>0?'+':''}${gap}</span>` : ''}
+          </span>
+        </div>
+        <div class="wf-dims">${dimsHtml}</div>
+        ${w.feedback ? `<div class="wf-feedback"><b>教师反馈：</b>${escapeHtml(w.feedback)}</div>` : ''}
+        ${actionsHtml ? `<div class="wf-actions">${actionsHtml}</div>` : ''}
+        <div class="wf-rewrite">
+          <label class="wf-rewrite-check">
+            <input type="checkbox" data-wf-rewrite="${w.id}" ${w.rewrite.done?'checked':''}>
+            <span>已按反馈完成重写</span>
+          </label>
+          <label class="wf-rewrite-score">
+            <span>重写得分</span>
+            <input type="number" min="0" max="${w.max}" step="0.5" value="${w.rewrite.score === null || w.rewrite.score === undefined ? '' : w.rewrite.score}"
+                   data-wf-score="${w.id}" placeholder="—">
+          </label>
+          <button class="btn wf-del" data-wf-del="${w.id}">删除</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  el.innerHTML = addBtn + `<div class="wf-list">${rows}</div>`;
+  bindWfEvents(s);
+  bindWfAdd(s);
+}
+
+/* ---------- 事件绑定 ---------- */
+function bindWfAdd(s) {
+  const btn = document.getElementById('wfAddBtn');
+  if (!btn) return;
+  btn.onclick = () => {
+    ensureWritings(s);
+    const n = s.writings.length + 1;
+    s.writings.push({
+      id: 'W' + Date.now().toString(36),
+      date: new Date().toISOString().slice(0, 10),
+      type: 'application',
+      title: '第 ' + n + ' 篇作文',
+      score: 0, max: 25,
+      dims: { content: 0, structure: 0, language: 0 },
+      feedback: '',
+      actions: [],
+      rewrite: { done: false, score: null },
+      prevScore: 0,
+    });
+    saveStudents();
+    renderWritingFeedback(s);
+  };
+}
+
+function bindWfEvents(s) {
+  const el = document.getElementById('dWritingFeedback');
+  if (!el) return;
+
+  el.querySelectorAll('[data-wf-action]').forEach(cb => {
+    cb.onchange = () => {
+      const w = s.writings.find(x => x.id === cb.dataset.wfAction);
+      if (!w) return;
+      const a = w.actions[Number(cb.dataset.idx)];
+      if (a) a.done = cb.checked;
+      saveStudents();
+      renderWritingFeedback(s);
+      renderWritingDiag(visibleStudents());
+    };
+  });
+
+  el.querySelectorAll('[data-wf-rewrite]').forEach(cb => {
+    cb.onchange = () => {
+      const w = s.writings.find(x => x.id === cb.dataset.wfRewrite);
+      if (!w) return;
+      w.rewrite.done = cb.checked;
+      if (cb.checked && (w.rewrite.score === null || w.rewrite.score === undefined)) {
+        w.rewrite.score = w.score;
+      }
+      saveStudents();
+      renderWritingFeedback(s);
+      renderWritingDiag(visibleStudents());
+    };
+  });
+
+  el.querySelectorAll('[data-wf-score]').forEach(inp => {
+    inp.onchange = () => {
+      const w = s.writings.find(x => x.id === inp.dataset.wfScore);
+      if (!w) return;
+      const v = inp.value === '' ? null : Number(inp.value);
+      w.rewrite.score = v;
+      if (v !== null) w.rewrite.done = true;
+      saveStudents();
+      renderWritingFeedback(s);
+      renderWritingDiag(visibleStudents());
+    };
+  });
+
+  el.querySelectorAll('[data-wf-del]').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.wfDel;
+      s.writings = s.writings.filter(x => x.id !== id);
+      saveStudents();
+      renderWritingFeedback(s);
+      renderWritingDiag(visibleStudents());
+    };
+  });
+}
+
+/* ---------- 班级层面: 反馈闭环统计 ---------- */
+function renderFeedbackLoop(list) {
+  const el = document.getElementById('feedbackLoop');
+  if (!el) return;
+
+  const all = [];
+  list.forEach(s => { ensureWritings(s); s.writings.forEach(w => all.push({ w, s })); });
+
+  if (!all.length) {
+    el.innerHTML = '<div class="empty" style="padding:22px">尚无作文记录。'
+      + '在学生详情的「作文反馈」中记录后，此处会显示反馈闭环的班级统计。</div>';
+    return;
+  }
+
+  // 扣分项合计
+  const dimTotal = { content: 0, structure: 0, language: 0 };
+  all.forEach(({ w }) => {
+    dimTotal.content += w.dims.content || 0;
+    dimTotal.structure += w.dims.structure || 0;
+    dimTotal.language += w.dims.language || 0;
+  });
+  const dimSum = dimTotal.content + dimTotal.structure + dimTotal.language;
+  const dimMax = dimSum || 1;
+
+  // 重写落实
+  const rewritten = all.filter(({ w }) => w.rewrite.done && w.rewrite.score !== null);
+  const gains = rewritten.map(({ w }) => w.rewrite.score - w.prevScore).filter(g => g !== 0);
+  const avgGain = gains.length ? gains.reduce((a, b) => a + b, 0) / gains.length : 0;
+  const upCount = gains.filter(g => g > 0).length;
+  const rate = all.length ? rewritten.length / all.length * 100 : 0;
+
+  // 反馈覆盖率
+  const withFeedback = all.filter(({ w }) => (w.feedback || '').trim().length > 0).length;
+  const fbRate = all.length ? withFeedback / all.length * 100 : 0;
+
+  // 行动项完成
+  let actionTotal = 0, actionDone = 0;
+  all.forEach(({ w }) => (w.actions || []).forEach(a => { actionTotal++; if (a.done) actionDone++; }));
+  const actRate = actionTotal ? actionDone / actionTotal * 100 : 0;
+
+  // 最常丢分的维度
+  const worstDim = Object.keys(dimTotal).sort((a, b) => dimTotal[b] - dimTotal[a])[0];
+  const worstInfo = WRITINGS.dims[worstDim];
+
+  const dimBars = Object.keys(WRITINGS.dims).map(k => {
+    const d = WRITINGS.dims[k];
+    const v = dimTotal[k];
+    const pct = dimSum ? v / dimMax * 100 : 0;
+    return `
+      <div class="fl-dim">
+        <div class="fl-dim-head">
+          <span class="fl-dim-l">${d.label}</span>
+          <span class="fl-dim-d">${d.desc}</span>
+          <span class="fl-dim-v">共扣 ${v} 分</span>
+        </div>
+        <div class="fl-dim-bar"><span class="fl-dim-fill" style="width:${pct.toFixed(0)}%"></span></div>
+      </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="fl-kpis">
+      <div class="fl-kpi"><div class="l">作文总篇数</div><div class="v">${all.length}<span>篇</span></div><div class="m">全班累计记录</div></div>
+      <div class="fl-kpi"><div class="l">反馈覆盖率</div><div class="v">${fbRate.toFixed(0)}<span>%</span></div><div class="m">${withFeedback}/${all.length} 篇有书面反馈</div></div>
+      <div class="fl-kpi"><div class="l">重写落实率</div><div class="v">${rate.toFixed(0)}<span>%</span></div><div class="m">${rewritten.length}/${all.length} 篇完成重写</div></div>
+      <div class="fl-kpi"><div class="l">重写平均提分</div><div class="v">${avgGain>=0?'+':''}${avgGain.toFixed(1)}<span>分</span></div><div class="m">${upCount}/${gains.length} 篇有提升</div></div>
+    </div>
+
+    <div class="fl-grid">
+      <section class="fl-sec">
+        <h4>扣分项分布</h4>
+        <p class="fl-sub">按高考评分的三维度累计扣分，定位最常丢分的地方</p>
+        <div class="fl-dims">${dimBars}</div>
+        <div class="fl-concl">
+          <b>${worstInfo.label}</b>是本阶段最集中的失分维度（${worstInfo.desc}），
+          累计扣 ${dimTotal[worstDim]} 分。讲评课应优先处理此维度。
+        </div>
+      </section>
+
+      <section class="fl-sec">
+        <h4>「写—反馈—重写」闭环</h4>
+        <p class="fl-sub">写作能力提升依赖循环周期，反馈到重写的转化率是核心指标</p>
+        <div class="fl-loop">
+          <div class="fl-loop-step">
+            <div class="fl-loop-n">${all.length}</div>
+            <div class="fl-loop-l">篇作文</div>
+          </div>
+          <div class="fl-loop-arrow">→</div>
+          <div class="fl-loop-step">
+            <div class="fl-loop-n">${withFeedback}</div>
+            <div class="fl-loop-l">篇收到反馈</div>
+          </div>
+          <div class="fl-loop-arrow">→</div>
+          <div class="fl-loop-step">
+            <div class="fl-loop-n">${rewritten.length}</div>
+            <div class="fl-loop-l">篇完成重写</div>
+          </div>
+        </div>
+        <div class="fl-loop-bars">
+          <div class="fl-lb">
+            <span class="fl-lb-l">反馈覆盖</span>
+            <span class="fl-lb-track"><span class="fl-lb-fill" style="width:${fbRate.toFixed(0)}%"></span></span>
+            <span class="fl-lb-v">${fbRate.toFixed(0)}%</span>
+          </div>
+          <div class="fl-lb">
+            <span class="fl-lb-l">重写落实</span>
+            <span class="fl-lb-track"><span class="fl-lb-fill" style="width:${rate.toFixed(0)}%"></span></span>
+            <span class="fl-lb-v">${rate.toFixed(0)}%</span>
+          </div>
+          <div class="fl-lb">
+            <span class="fl-lb-l">行动项完成</span>
+            <span class="fl-lb-track"><span class="fl-lb-fill" style="width:${actRate.toFixed(0)}%"></span></span>
+            <span class="fl-lb-v">${actRate.toFixed(0)}%</span>
+          </div>
+        </div>
+        <div class="fl-concl">
+          ${actionTotal
+            ? `共布置 ${actionTotal} 条修改行动项，已完成 ${actionDone} 条（${actRate.toFixed(0)}%）。`
+            : '尚未布置修改行动项。建议每篇作文至少给出 2 条可执行的修改建议。'}
+          ${rewritten.length
+            ? `重写后平均提分 ${avgGain >= 0 ? '+' : ''}${avgGain.toFixed(1)} 分。`
+            : '完成重写后可在此看到提分幅度——这是验证反馈有效性的关键数据。'}
+        </div>
+      </section>
+    </div>`;
 }
 
 /* ---------- 启动流程 ---------- */
