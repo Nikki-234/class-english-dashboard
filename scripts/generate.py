@@ -212,7 +212,7 @@ def build_html(template, students, title=None, class_name=None):
         )
     if class_name:
         html = re.sub(r"<h1>.*?</h1>",
-                       f"<h1>{class_name} · 英语学习仪表盘</h1>",
+                       f'<h1>{class_name} · 英语学习仪表盘 <span class="nikki-badge">Nikki</span></h1>',
                        html, count=1, flags=re.S)
 
     # 顶部标题里的学生人数始终与实际一致

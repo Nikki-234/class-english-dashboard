@@ -1247,6 +1247,124 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
 }
 .wf-del:hover { color: #8B4F58; border-color: var(--tier-c); background: var(--surface-2); }
 
+
+/* --- css:nikki watermark layer --- */
+.wm-layer {
+  position: fixed; inset: 0; z-index: 88; pointer-events: none;
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNTAnIGhlaWdodD0nMTYwJz48dGV4dCB4PSczMCcgeT0nODgnIGZvbnQtZmFtaWx5PSdIZWx2ZXRpY2EsQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxOScgZm9udC13ZWlnaHQ9JzcwMCcgZmlsbD0nIzJEMzE0MicgZmlsbC1vcGFjaXR5PScwLjA1MicgdHJhbnNmb3JtPSdyb3RhdGUoLTIyIDEyNSA4MCknPk5pa2tpPC90ZXh0Pjwvc3ZnPg==);
+  background-repeat: repeat; background-size: 250px 160px;
+}
+.theme-hd .wm-layer { filter: invert(1); opacity: .55; }
+body.no-wm .wm-layer { display: none; }
+
+.nikki-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .7px;
+  color: var(--ink-3); border: 1px solid var(--line);
+  padding: 2px 9px; border-radius: 999px; background: var(--surface);
+  vertical-align: 3px;
+}
+.nikki-badge::before { content: '\00a9'; font-weight: 400; }
+
+/* --- css:copyright modal --- */
+.copyright-modal {
+  position: fixed; inset: 0; z-index: 260;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(45,49,66,.34); padding: 20px;
+}
+.copyright-modal.on { display: flex; }
+.copyright-card {
+  background: var(--surface); border-radius: var(--r-lg);
+  max-width: 580px; width: 100%; max-height: 84vh; overflow: auto;
+  box-shadow: var(--shadow-lg); padding: 26px 28px 22px;
+}
+.copyright-card h3 { margin: 0 0 2px; font-size: 17px; color: var(--ink); }
+.copyright-card .cc-sub { font-size: 12px; color: var(--ink-3); margin: 0 0 16px; }
+.cc-row { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.cc-row:last-of-type { border-bottom: none; }
+.cc-k { color: var(--ink-3); width: 88px; flex: none; }
+.cc-v { color: var(--ink); flex: 1; line-height: 1.6; }
+.cc-note {
+  margin-top: 16px; padding: 11px 13px; background: var(--surface-2);
+  border-radius: var(--r-sm); font-size: 12px; color: var(--ink-2); line-height: 1.65;
+}
+.cc-actions { margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end; }
+
+/* --- css:account ui --- */
+.acct-panel { display: flex; flex-direction: column; gap: 10px; }
+.acct-tabs { display: flex; gap: 6px; }
+.acct-tabs button {
+  flex: 1; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); font: inherit; font-size: 13px; padding: 8px 6px;
+  border-radius: var(--r-sm); cursor: pointer;
+}
+.acct-tabs button.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.acct-hint {
+  font-size: 12px; color: var(--ink-3); line-height: 1.6;
+  background: var(--surface-2); padding: 9px 12px; border-radius: var(--r-sm);
+}
+.acct-hint b { color: var(--ink-2); }
+.acct-row { display: flex; gap: 8px; }
+.acct-row > * { flex: 1; }
+.acct-locked { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-3); }
+.acct-badge {
+  display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .4px;
+  color: var(--ink-3); border: 1px solid var(--line);
+  padding: 1px 7px; border-radius: 999px;
+}
+
+/* --- css:writing example --- */
+.wx { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; }
+.wx-head {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 15px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.wx-head-t { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.wx-head-s { font-size: 11.5px; color: var(--ink-3); }
+.wx-body { padding: 15px; display: grid; gap: 13px; }
+.wx-sec-t {
+  font-size: 11px; font-weight: 700; letter-spacing: .6px; color: var(--ink-3);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 7px;
+}
+.wx-sec-t::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.wx-essay {
+  font-family: 'Times New Roman', Georgia, serif; font-size: 13px; line-height: 1.75;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-sm); padding: 12px 14px;
+}
+.wx-essay .wx-line { display: block; }
+.wx-essay .wx-mark { background: #FDF1E4; border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1px 0 #E3C49A; }
+.wx-essay .wx-fix { background: #E8F2EB; border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1px 0 #87B9A1; }
+.wx-dims { display: flex; gap: 8px; flex-wrap: wrap; }
+.wx-dim {
+  display: flex; align-items: baseline; gap: 6px; font-size: 12px;
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--r-sm); padding: 6px 11px;
+}
+.wx-dim b { color: var(--ink); }
+.wx-dim .n { color: var(--bad); font-weight: 700; }
+.wx-fb {
+  font-size: 12.5px; line-height: 1.75; color: var(--ink);
+  background: #FFFDF5; border-left: 3px solid var(--warn);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; padding: 11px 14px;
+}
+.wx-acts { display: flex; flex-direction: column; gap: 6px; }
+.wx-act { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink-2); }
+.wx-act .mk {
+  flex: none; width: 16px; height: 16px; border-radius: 4px; margin-top: 1px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; border: 1px solid var(--line); color: var(--ink-3); background: var(--surface);
+}
+.wx-act.done .mk { background: var(--good); border-color: var(--good); color: #fff; }
+.wx-act.done span { color: var(--ink-3); text-decoration: line-through; }
+.wx-gain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); }
+.wx-gain .big { font-size: 19px; font-weight: 700; color: var(--good); }
+.wx-toggle {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font: inherit; font-size: 12px; padding: 5px 12px; border-radius: var(--r-sm); cursor: pointer;
+}
+.wx-toggle:hover { border-color: var(--ink-3); color: var(--ink); }
+
 </style>
 </head>
 <body>
@@ -1270,7 +1388,7 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
   <div class="topbar">
     <div class="brand">
       <button class="week-badge clickable" id="weekBadge" title="点击切换当前周">第 1 周</button>
-      <h1>高二(5)班 · 英语学习仪表盘</h1>
+      <h1>高二(5)班 · 英语学习仪表盘 <span class="nikki-badge">Nikki</span></h1>
       <p class="sub">40 名学生 · 12 周个性化计划 · 数据自动保存于本机浏览器</p>
     </div>
     <div class="topbar-actions">
@@ -1375,9 +1493,14 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
 </div>
 
   <div class="footer">
-    数据来源:成绩表1.xlsx · 单文件 HTML · 编辑实时保存到 localStorage · 班级仪表盘 v1
+    数据来源:成绩表1.xlsx · 单文件 HTML · 编辑实时保存到 localStorage ·
+    <span class="nikki-badge">Nikki</span>
+    <button class="wx-toggle" id="copyrightBtn" style="margin-left:6px">版权信息</button>
   </div>
 </div>
+
+<!-- Nikki 版权水印层 -->
+<div class="wm-layer" id="wmLayer" aria-hidden="true"></div>
 
 <div class="overlay" id="overlay"></div>
 <div class="drawer" id="drawer">
@@ -1467,6 +1590,27 @@ body.theme-hd .roster thead th { font-size: 12.5px; }
     <button class="close" id="closeSettings" aria-label="关闭" style="position:static;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:17px;line-height:1;">×</button>
   </div>
   <div class="settings-body"></div>
+</div>
+
+
+<!-- 版权信息 -->
+<div class="copyright-modal" id="copyrightModal">
+  <div class="copyright-card">
+    <h3>版权与使用说明</h3>
+    <p class="cc-sub">高二(5)班 · 英语学习仪表盘</p>
+    <div class="cc-row"><div class="cc-k">作品名称</div><div class="cc-v">班级英语学习仪表盘 Class English Dashboard</div></div>
+    <div class="cc-row"><div class="cc-k">版本</div><div class="cc-v">v2.0 · 单文件 HTML 版</div></div>
+    <div class="cc-row"><div class="cc-k">设计者</div><div class="cc-v">Nikki</div></div>
+    <div class="cc-row"><div class="cc-k">版权声明</div><div class="cc-v">© 2026 Nikki。保留本作品署名权，未经许可不得去除页面水印或改写作者信息后另行发布。</div></div>
+    <div class="cc-row"><div class="cc-k">许可范围</div><div class="cc-v">可用于个人教学、班级学习、公开课展示与教学研究。二次分发时请保留原始仓库地址与作者署名。</div></div>
+    <div class="cc-row"><div class="cc-k">数据说明</div><div class="cc-v">成绩数据来自本班实测成绩表。页面为纯前端单文件，所有数据保存在使用者本机浏览器，不上传服务器。</div></div>
+    <div class="cc-row"><div class="cc-k">原始地址</div><div class="cc-v">https://github.com/Nikki-234/class-english-dashboard</div></div>
+    <div class="cc-note">
+      页面右下角与顶栏的「© Nikki」标识以及背景水印为版权标识，删除即构成侵权。本页同时提供账户体系，
+      学生与家长可自设密码保护本机档案；该密码为本机锁，仅阻止他人随手翻看本机数据，不构成服务器级身份认证。
+    </div>
+    <div class="cc-actions"><button class="btn" id="ccClose">关闭</button></div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -2170,7 +2314,8 @@ document.getElementById('searchInput').addEventListener('input', renderRoster);
 document.getElementById('sortSelect').addEventListener('change', renderRoster);
 
 function doExport() {
-  const blob = new Blob([JSON.stringify(STUDENTS, null, 2)], {type:'application/json'});
+  const payload = { students: STUDENTS, accounts: loadAccounts() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `class_dashboard_${new Date().toISOString().slice(0,10)}.json`;
@@ -2186,7 +2331,11 @@ document.getElementById('importFile').addEventListener('change', e => {
   const r = new FileReader();
   r.onload = () => {
     try {
-      const data = JSON.parse(r.result);
+      let data = JSON.parse(r.result);
+      if (data && !Array.isArray(data) && Array.isArray(data.students)) {
+        if (Array.isArray(data.accounts) && data.accounts.length) saveAccounts(data.accounts);
+        data = data.students;
+      }
       if (!Array.isArray(data) || data.length !== ORIGINAL.length) {
         alert('JSON 行数不匹配,期望 ' + ORIGINAL.length + ' 行,实得 ' + (data && data.length || 0) + ' 行');
         return;
@@ -2385,6 +2534,7 @@ const DEFAULT_PREFS = {
   showGaps: true,
   showNotes: true,
   anonymousNames: false,
+  showWatermark: true,
 };
 
 let buildGateRef = null;
@@ -2408,17 +2558,182 @@ function savePrefs() {
 }
 
 function loadProfile() {
-  try {
-    const raw = localStorage.getItem(PROFILE_KEY);
-    if (!raw) return null;
-    const p = JSON.parse(raw);
-    if (p && p.role) return p;
-  } catch(e) {}
-  return null;
+  return loadSession();
 }
 function saveProfile(p) {
   PROFILE = p;
   try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch(e) {}
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(p)); } catch(e) {}
+}
+
+
+/* ==== js:account system ==== */
+const ACCOUNTS_KEY = 'class_dashboard_accounts_v1';
+const SESSION_KEY  = 'class_dashboard_session_v1';
+const LAST_KEY     = 'class_dashboard_last_v1';
+
+function loadLast() {
+  try {
+    const raw = localStorage.getItem(LAST_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    return (v && v.role) ? v : null;
+  } catch (e) { return null; }
+}
+function saveLast(acc) {
+  try {
+    localStorage.setItem(LAST_KEY, JSON.stringify({
+      accountId: acc.id, role: acc.role, studentId: acc.studentId, studentName: acc.studentName
+    }));
+  } catch (e) {}
+}
+
+function makeSalt() {
+  const a = new Uint8Array(8);
+  try {
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+    else for (let i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+  } catch (e) {
+    for (let i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+  }
+  let out = '';
+  for (let i = 0; i < 8; i++) out += ('0' + a[i].toString(16)).slice(-2);
+  return out;
+}
+
+function hashPwd(pwd, salt) {
+  const str = (salt || '') + '::' + pwd;
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = (h1 ^ c) >>> 0; h1 = Math.imul(h1, 16777619) >>> 0;
+    h2 = (h2 ^ Math.imul(c + i + 7, 2654435761)) >>> 0;
+    h2 = (h2 ^ (h2 >>> 13)) >>> 0;
+  }
+  return ('00000000' + h1.toString(16)).slice(-8) + ('00000000' + h2.toString(16)).slice(-8);
+}
+
+function loadAccounts() {
+  try {
+    const raw = localStorage.getItem(ACCOUNTS_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+function saveAccounts(list) {
+  try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function accountsForRole(role) { return loadAccounts().filter(a => a.role === role); }
+function findAccountById(id) { return loadAccounts().find(a => a.id === id) || null; }
+function accountId() { return 'acc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function roleLabel(r) { return { teacher: '老师', student: '学生', parent: '家长' }[r] || r; }
+
+function registerAccount(opts) {
+  const accs = loadAccounts();
+  let dup = null;
+  if (opts.role !== 'teacher') {
+    dup = accs.find(a => a.role === opts.role && a.studentId === opts.studentId);
+  } else {
+    dup = accs.find(a => a.role === 'teacher');
+  }
+  if (dup) {
+    return { ok: false, msg: '该账户已存在，请直接登录。' };
+  }
+  const salt = makeSalt();
+  const acc = {
+    id: accountId(),
+    role: opts.role,
+    name: (opts.name || '').trim(),
+    studentId: opts.studentId || '',
+    studentName: opts.studentName || '',
+    salt: salt,
+    pwdHash: hashPwd(opts.pwd, salt),
+    hasPwd: true,
+    createdAt: Date.now(),
+    lastLogin: 0
+  };
+  accs.push(acc);
+  saveAccounts(accs);
+  return { ok: true, acc: acc };
+}
+
+function verifyAccount(acc, pwd) {
+  if (!acc) return false;
+  if (!acc.hasPwd) return true;
+  if (!pwd) return false;
+  return hashPwd(pwd, acc.salt) === acc.pwdHash;
+}
+
+function setSession(acc) {
+  const sess = {
+    accountId: acc.id,
+    hasPwd: !!acc.hasPwd,
+    role: acc.role,
+    name: acc.name,
+    studentId: acc.studentId,
+    studentName: acc.studentName
+  };
+  PROFILE = sess;
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(sess)); } catch (e) {}
+  const accs = loadAccounts();
+  const hit = accs.find(a => a.id === acc.id);
+  if (hit) { hit.lastLogin = Date.now(); saveAccounts(accs); }
+  saveLast(acc);
+  return sess;
+}
+
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    return (v && v.role) ? v : null;
+  } catch (e) { return null; }
+}
+
+function clearSession() {
+  PROFILE = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+}
+
+function changePassword(accId, oldPwd, newPwd) {
+  const accs = loadAccounts();
+  const acc = accs.find(a => a.id === accId);
+  if (!acc) return { ok: false, msg: '账户不存在' };
+  if (acc.hasPwd && !verifyAccount(acc, oldPwd)) return { ok: false, msg: '原密码不正确' };
+  if (!newPwd || newPwd.length < 4) return { ok: false, msg: '新密码至少 4 位' };
+  acc.salt = makeSalt();
+  acc.pwdHash = hashPwd(newPwd, acc.salt);
+  acc.hasPwd = true;
+  saveAccounts(accs);
+  return { ok: true };
+}
+
+/* 旧版 PROFILE_KEY 迁移: 无密码也可继续用 */
+function migrateLegacyProfile() {
+  let legacy = null;
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && p.role) legacy = p;
+    }
+  } catch (e) {}
+  if (!legacy) return null;
+  const accs = loadAccounts();
+  let acc = accs.find(a => a.role === legacy.role && (legacy.studentId || '') === (a.studentId || ''));
+  if (!acc) {
+    acc = {
+      id: accountId(), role: legacy.role, name: legacy.name || '',
+      studentId: legacy.studentId || '', studentName: legacy.studentName || '',
+      salt: null, pwdHash: null, hasPwd: false,
+      createdAt: Date.now(), lastLogin: 0, legacy: true
+    };
+    accs.push(acc);
+    saveAccounts(accs);
+  }
+  setSession(acc);
+  return acc;
 }
 
 /* ---------- 共享状态:从 URL hash 恢复 ---------- */
@@ -2440,6 +2755,7 @@ function writeSharedState(obj) {
 
 /* ---------- 视图渲染 ---------- */
 function applyTheme() {
+  document.body.classList.toggle('no-wm', PREFS.showWatermark === false);
   const themes = ['warm','mint','blue','plain','hd'];
   const t = themes.includes(PREFS.theme) ? PREFS.theme : 'warm';
   document.body.classList.remove('theme-mint','theme-blue','theme-plain','theme-hd');
@@ -2483,23 +2799,27 @@ function renderRoleBanner() {
   if (!el) return;
   if (!PROFILE) { el.hidden = true; return; }
   el.hidden = false;
-  const roleLabel = {teacher:'老师', student:'学生', parent:'家长'}[PROFILE.role];
+  const rLabel = roleLabel(PROFILE.role);
   const focus = PROFILE.role === 'teacher'
     ? '可查看并编辑全班数据'
     : `当前查看：${PROFILE.studentName || '—'}`;
+  const acc = PROFILE.accountId ? findAccountById(PROFILE.accountId) : null;
+  const lockTag = acc && acc.hasPwd
+    ? '<span class="acct-locked" title="本机账户已设密码">🔒 已设密码</span>'
+    : '<span class="acct-locked" title="本机账户尚未设置密码">🔓 未设密码</span>';
   el.innerHTML = `
-    <span class="tag">${roleLabel}视图</span>
-    <span class="who">${PROFILE.name || '未命名'}</span>
-    <span style="color:var(--ink-3)">${focus}</span>
+    <span class="tag">${rLabel}视图</span>
+    <span class="who">${escapeHtml(PROFILE.name || '未命名')}</span>
+    <span style="color:var(--ink-3)">${escapeHtml(focus)}</span>
+    ${lockTag}
     <span class="spacer"></span>
-    <button class="btn" id="switchProfileBtn">切换身份</button>
+    <button class="btn" id="switchProfileBtn">退出 / 切换身份</button>
     <button class="btn" id="settingsBtn2">个性化设置</button>
   `;
   document.getElementById('switchProfileBtn').onclick = () => {
-    localStorage.removeItem(PROFILE_KEY);
-    PROFILE = null;
-    document.getElementById('gate').classList.remove('hidden');
-    document.getElementById('app').style.display = 'none';
+    clearSession();
+    try { localStorage.removeItem(PROFILE_KEY); } catch(e) {}
+    showGate();
   };
   document.getElementById('settingsBtn2').onclick = openSettings;
 }
@@ -2570,23 +2890,67 @@ function applyNamePrivacy() {
 }
 
 /* ---------- 身份选择幕 ---------- */
+/* 显示身份选择幕, 并按当前账户状态重新渲染 */
+function showGate() {
+  const gateEl = document.getElementById('gate');
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.style.display = 'none';
+  if (!buildGateRef) buildGateRef = buildGate();
+  else buildGateRef.reset();
+  if (gateEl) gateEl.classList.remove('hidden');
+}
+
 function buildGate() {
   const gate = document.getElementById('gate');
-  const state = { role: 'teacher', studentId: '', name: '' };
-
-  function studentsForPick() {
-    return STUDENTS.map(s => `${s.id} · ${s.name}`).join('\n');
-  }
+  const firstStu = STUDENTS[0];
+  const last = loadLast();
+  const lastAcc = (last && last.accountId) ? findAccountById(last.accountId) : null;
+  const state = {
+    role: (lastAcc && lastAcc.role) ? lastAcc.role : 'teacher',
+    tab: 'register',
+    studentId: (lastAcc && lastAcc.studentId) ? lastAcc.studentId
+              : (firstStu ? firstStu.id : ''),
+    name: '',
+    pwd: '',
+    pwd2: '',
+    loginId: (lastAcc && lastAcc.role === state.role) ? lastAcc.id : ''
+  };
 
   function render() {
-    const isStudent = state.role === 'student' || state.role === 'parent';
-    const options = STUDENTS.map(s =>
-      `<option value="${s.id}" ${s.id===state.studentId?'selected':''}>${s.name}（${s.id}）· Tier ${s.tier}</option>`
+    const isFam = state.role === 'student' || state.role === 'parent';
+    const who = state.role === 'student' ? '本人' : '孩子';
+    const accs = accountsForRole(state.role);
+
+    const stuOpts = STUDENTS.map(st =>
+      `<option value="${st.id}" ${st.id === state.studentId ? 'selected' : ''}>${st.name}（${st.id}）· Tier ${st.tier}</option>`
     ).join('');
+
+    const loginOpts = accs.length
+      ? accs.map(a => {
+          const label = a.studentName
+            ? `${a.name || '未命名'} · ${a.studentName}（${a.studentId}）`
+            : (a.name || '未命名');
+          const last = a.lastLogin ? new Date(a.lastLogin).toLocaleDateString('zh-CN') : '从未登录';
+          return `<option value="${a.id}" ${a.id === state.loginId ? 'selected' : ''}>${escapeHtml(label)} · 上次登录 ${last}</option>`;
+        }).join('')
+      : `<option value="">本机还没有${roleLabel(state.role)}账户</option>`;
+
+    const regExists = isFam && accs.some(a => a.studentId === state.studentId);
+    // 教师端本机只允许一个账户, 已有账户时默认落在登录页签;
+    // 学生/家长按"所选学生是否已有账户"判断, 以便不同学生各建各的。
+    const teacherHasAcc = state.role === 'teacher' && accs.length > 0;
+    const remembered = state.loginId && findAccountById(state.loginId)
+                       && findAccountById(state.loginId).role === state.role;
+    const activeTab = (regExists || teacherHasAcc || remembered) ? 'login' : state.tab;
+    if (activeTab === 'login' && !state.loginId && accs.length) state.loginId = accs[0].id;
+
     gate.innerHTML = `
       <div class="gate-inner">
         <h2>选择你的身份</h2>
-        <p class="lead">每个人首次打开时创建自己的档案，设置只保存在你自己的浏览器里，互不影响。<b>换了设备或换了人用，请点右上角「切换身份」重新选择。</b></p>
+        <p class="lead">
+          学生与家长可以创建自己的账户并设置密码，档案与进度只保存在你自己的浏览器里。
+          <b>换设备或换了人用，请点右上角「退出 / 切换身份」重新选择。</b>
+        </p>
 
         <div class="role-grid">
           <button class="role-card ${state.role==='teacher'?'on':''}" data-role="teacher">
@@ -2595,104 +2959,308 @@ function buildGate() {
           </button>
           <button class="role-card ${state.role==='student'?'on':''}" data-role="student">
             <div class="rname">我是学生</div>
-            <div class="rdesc">查看并更新自己的学习记录与各科进度</div>
+            <div class="rdesc">创建账户并设置密码，查看和更新自己的学习记录</div>
           </button>
           <button class="role-card ${state.role==='parent'?'on':''}" data-role="parent">
             <div class="rname">我是家长</div>
-            <div class="rdesc">查看孩子的成绩详情、弱项诊断与学习进度</div>
+            <div class="rdesc">创建账户并设置密码，查看孩子的成绩详情与学习进度</div>
           </button>
         </div>
 
-        ${isStudent ? `
-        <div class="field-row">
-          <label>选择${state.role==='student'?'本人':'孩子'}是谁</label>
-          <select id="gateStudent">${options}</select>
-        </div>` : ''}
-
-        <div class="field-row">
-          <label>你的称呼（可留空）</label>
-          <input type="text" id="gateName" placeholder="例如：李老师 / 王小明 / 张女士" value="${state.name}">
-        </div>
-
-        <div class="gate-quick">
-          <span class="gate-quick-l">没找到自己？</span>
-          <button class="gate-quick-b" id="gateQuickStudent">直接看我的记录</button>
-          <button class="gate-quick-b" id="gateQuickTeacher">直接看全班</button>
-        </div>
-
-        <div class="gate-switch">
-          <span class="gate-switch-l">这台设备之前用过？</span>
-          <button class="gate-quick-b" id="gateSwitchExisting">切换到已有身份</button>
-        </div>
-
-        <div class="gate-foot">
-          <div class="hint">
-            ${isStudent
-              ? '档案保存在本机浏览器；换设备打开请用右下角「导出」保存，再在新设备「导入」。'
-              : '可在顶部「个性化设置」中调整显示哪些面板、主题配色与数据密度。'}
+        <div class="acct-panel">
+          <div class="acct-tabs">
+            <button data-tab="register" class="${activeTab==='register'?'on':''}">创建新账户</button>
+            <button data-tab="login" class="${activeTab==='login'?'on':''}">已有账户，登录</button>
           </div>
-          <button class="btn-lg" id="gateStart">进入仪表盘</button>
+
+          ${activeTab === 'register' ? `
+            ${isFam ? `
+              <div class="field-row">
+                <label>选择${who}是谁</label>
+                <select id="gateStudent">${stuOpts}</select>
+              </div>
+            ` : ''}
+            <div class="field-row">
+              <label>你的称呼</label>
+              <input type="text" id="gateName" placeholder="${isFam ? '例如：王小明 / 张女士' : '例如：李老师'}" value="${state.name}">
+            </div>
+            <div class="acct-row">
+              <div class="field-row">
+                <label>设置密码（至少 4 位）</label>
+                <input type="password" id="gatePwd" placeholder="本人设置，仅本机有效" value="${state.pwd}" autocomplete="new-password">
+              </div>
+              <div class="field-row">
+                <label>确认密码</label>
+                <input type="password" id="gatePwd2" placeholder="再输入一次" value="${state.pwd2}" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="acct-hint">
+              <b>密码是本机锁</b>，用于防止他人随手翻看这台设备上的档案与成绩数据，并非服务器账号。
+              ${isFam ? '忘记密码可请老师在本机重置。' : '教师端设置密码可避免学生误改数据。'}
+              数据可随时用「导出 JSON」备份。
+            </div>
+          ` : `
+            <div class="field-row">
+              <label>选择要登录的账户</label>
+              <select id="gateLogin">${loginOpts}</select>
+            </div>
+            <div class="field-row">
+              <label>密码</label>
+              <input type="password" id="gateLoginPwd" placeholder="输入账户密码" value="" autocomplete="current-password">
+            </div>
+            <div class="acct-hint">
+              本机已登记 ${accs.length} 个${roleLabel(state.role)}账户。忘记密码可请老师重置，或清除浏览器数据后重新创建。
+            </div>
+          `}
+
+          <div class="gate-quick">
+            <span class="gate-quick-l">没找到自己？</span>
+            <button class="gate-quick-b" id="gateQuickStudent">直接看我的记录</button>
+            <button class="gate-quick-b" id="gateQuickTeacher">直接看全班</button>
+          </div>
+
+          <div class="gate-switch">
+            <span class="gate-switch-l">这台设备之前用过？</span>
+            <button class="gate-quick-b" id="gateSwitchExisting">切换到已有身份</button>
+          </div>
+
+          <div class="gate-foot">
+            <div class="hint">
+              ${isFam
+                ? '档案与密码保存在本机浏览器；换设备打开请用右下角「导出」保存，再在新设备「导入」。'
+                : '教师端同样可设置本机密码，避免学生误改数据。可在顶部「个性化设置」中调整显示哪些面板、主题配色与数据密度。'}
+            </div>
+            <button class="btn-lg" id="gateStart">${activeTab === 'login' ? '登录并进入仪表盘' : '创建账户并进入仪表盘'}</button>
+          </div>
         </div>
       </div>
     `;
 
     gate.querySelectorAll('.role-card').forEach(btn => {
-      btn.onclick = () => { state.role = btn.dataset.role; render(); };
+      btn.onclick = () => {
+        state.role = btn.dataset.role;
+        state.tab = 'register';
+        state.pwd = ''; state.pwd2 = '';
+        state.name = '';
+        const roleAccs = accountsForRole(state.role);
+        const last = loadLast();
+        const lastAcc = (last && last.accountId) ? findAccountById(last.accountId) : null;
+        // 若上次登录的就是这个角色, 回到那个账户
+        if (lastAcc && lastAcc.role === state.role) {
+          state.loginId = lastAcc.id;
+          state.studentId = lastAcc.studentId || state.studentId;
+        } else {
+          state.loginId = '';
+          state.studentId = firstStu ? firstStu.id : '';
+        }
+        // 该角色已有账户时, 默认落在登录页签(教师端只有一个账户)
+        if (state.role === 'teacher' && roleAccs.length) state.loginId = roleAccs[0].id;
+        render();
+      };
     });
+    gate.querySelectorAll('.acct-tabs button').forEach(b => {
+      b.onclick = () => { state.tab = b.dataset.tab; state.pwd = ''; state.pwd2 = ''; render(); };
+    });
+
     const sel = gate.querySelector('#gateStudent');
-    if (sel) sel.onchange = e => { state.studentId = e.target.value; render(); };
+    if (sel) sel.onchange = e => { state.studentId = e.target.value; state.tab = 'register'; render(); };
+    const lg = gate.querySelector('#gateLogin');
+    if (lg) lg.onchange = e => { state.loginId = e.target.value; render(); };
     const nm = gate.querySelector('#gateName');
     if (nm) nm.oninput = e => { state.name = e.target.value; };
+    const pw = gate.querySelector('#gatePwd');
+    if (pw) pw.oninput = e => { state.pwd = e.target.value; };
+    const pw2 = gate.querySelector('#gatePwd2');
+    if (pw2) pw2.oninput = e => { state.pwd2 = e.target.value; };
+
     const qs = gate.querySelector('#gateQuickStudent');
     if (qs) qs.onclick = () => {
-      const sel = gate.querySelector('#gateStudent');
-      const sid = sel ? sel.value : (STUDENTS[0] && STUDENTS[0].id);
-      saveProfile({
-        role: 'student',
-        name: (gate.querySelector('#gateName') || {}).value || '',
-        studentId: sid,
-        studentName: (STUDENTS.find(x => x.id === sid) || {}).name || ''
-      });
-      enterApp();
+      const sel2 = gate.querySelector('#gateStudent');
+      const sid = (sel2 && sel2.value) || (firstStu && firstStu.id) || '';
+      const existing = accountsForRole('student').find(a => a.studentId === sid);
+      state.role = 'student';
+      state.studentId = sid;
+      state.tab = existing ? 'login' : 'register';
+      if (existing) state.loginId = existing.id;
+      render();
+      if (!existing) {
+        const p = gate.querySelector('#gatePwd');
+        if (p) p.focus();
+      }
     };
+
     const sw = gate.querySelector('#gateSwitchExisting');
     if (sw) sw.onclick = () => {
-      const p = loadProfile();
-      if (!p) { toast('本机没有已保存的身份档案'); return; }
-      PROFILE = p;
+      const sess = loadSession();
+      if (!sess) { toast('本机没有已登录的账户，请先登录或创建'); return; }
+      const acc = sess.accountId ? findAccountById(sess.accountId) : null;
+      if (!acc) { toast('本机账户信息已失效，请重新登录'); clearSession(); return; }
+      setSession(acc);
       enterApp();
     };
 
     const qt = gate.querySelector('#gateQuickTeacher');
     if (qt) qt.onclick = () => {
-      saveProfile({
-        role: 'teacher',
-        name: (gate.querySelector('#gateName') || {}).value || '',
-        studentId: '', studentName: ''
-      });
-      enterApp();
+      const tAcc = accountsForRole('teacher')[0];
+      if (tAcc) { setSession(tAcc); enterApp(); return; }
+      state.role = 'teacher'; state.tab = 'register'; state.pwd = ''; state.pwd2 = ''; render();
     };
 
     gate.querySelector('#gateStart').onclick = () => {
-      if (isStudent && !state.studentId) {
-        const sel = gate.querySelector('#gateStudent');
-        toast('请先在上面的下拉框中选择自己');
-        if (sel) sel.focus();
+      if (activeTab === 'login') {
+        const acc = findAccountById(state.loginId);
+        if (!acc) { toast('请先选择一个账户'); return; }
+        const pwd = (gate.querySelector('#gateLoginPwd') || {}).value || '';
+        if (!verifyAccount(acc, pwd)) {
+          toast('密码不正确');
+          const p = gate.querySelector('#gateLoginPwd');
+          if (p) { p.value = ''; p.focus(); }
+          return;
+        }
+        setSession(acc);
+        enterApp();
         return;
       }
-      const sid = state.studentId || (STUDENTS[0] && STUDENTS[0].id);
-      const stu = STUDENTS.find(s => s.id === sid);
-      saveProfile({
+
+      const selNow = gate.querySelector('#gateStudent');
+      const sid = selNow ? selNow.value : state.studentId;
+      if (isFam && !sid) {
+        toast('请先选择自己是谁');
+        if (selNow) selNow.focus();
+        return;
+      }
+      if (!state.pwd || state.pwd.length < 4) {
+        toast('密码至少 4 位');
+        const p = gate.querySelector('#gatePwd');
+        if (p) p.focus();
+        return;
+      }
+      if (state.pwd !== state.pwd2) {
+        toast('两次输入的密码不一致');
+        const p = gate.querySelector('#gatePwd2');
+        if (p) p.focus();
+        return;
+      }
+      const stu = STUDENTS.find(x => x.id === sid);
+      const res = registerAccount({
         role: state.role,
         name: state.name.trim(),
-        studentId: (state.role === 'student' || state.role === 'parent') ? sid : '',
-        studentName: stu ? stu.name : ''
+        studentId: isFam ? sid : '',
+        studentName: (isFam && stu) ? stu.name : '',
+        pwd: state.pwd
       });
+      if (!res.ok) { toast(res.msg); return; }
+      setSession(res.acc);
       enterApp();
     };
   }
   render();
-  return { render };
+  return {
+    render,
+    reset(role) {
+      const last = loadLast();
+      const lastAcc = (last && last.accountId) ? findAccountById(last.accountId) : null;
+      state.role = role || (lastAcc ? lastAcc.role : 'teacher');
+      state.tab = 'register';
+      state.loginId = (lastAcc && lastAcc.role === state.role) ? lastAcc.id : '';
+      state.pwd = ''; state.pwd2 = '';
+      state.name = '';
+      state.studentId = (lastAcc && lastAcc.studentId) ? lastAcc.studentId
+                        : (firstStu ? firstStu.id : '');
+      render();
+    }
+  };
+}
+
+
+/* ==== js:copyright modal ==== */
+function openCopyright() {
+  const m = document.getElementById('copyrightModal');
+  if (!m) return;
+  m.classList.add('on');
+  const c = document.getElementById('ccClose');
+  if (c) c.onclick = () => m.classList.remove('on');
+  m.onclick = (e) => { if (e.target === m) m.classList.remove('on'); };
+}
+function closeCopyright() {
+  const m = document.getElementById('copyrightModal');
+  if (m) m.classList.remove('on');
+}
+
+
+/* ==== js:account settings panel ==== */
+function renderAccountSettings(body) {
+  const acc = PROFILE && PROFILE.accountId ? findAccountById(PROFILE.accountId) : null;
+  const all = loadAccounts();
+  const html = `
+    <div class="set-group">
+      <h4>我的账户</h4>
+      <p class="gdesc">密码是本机锁，用于防止他人随手翻看这台设备上的档案与成绩数据。</p>
+      ${acc ? `
+        <div class="set-item">
+          <div>
+            <div>当前身份</div>
+            <div class="sdesc">${roleLabel(acc.role)}${acc.studentName ? ' · ' + escapeHtml(acc.studentName) : ''}</div>
+          </div>
+          <span class="acct-badge">${acc.hasPwd ? '已设密码' : '未设密码'}</span>
+        </div>
+        <div class="field-row">
+          <label>原密码</label>
+          <input type="password" id="accOldPwd" placeholder="原密码" autocomplete="current-password">
+        </div>
+        <div class="acct-row">
+          <div class="field-row">
+            <label>新密码</label>
+            <input type="password" id="accNewPwd" placeholder="至少 4 位" autocomplete="new-password">
+          </div>
+          <div class="field-row">
+            <label>确认新密码</label>
+            <input type="password" id="accNewPwd2" placeholder="再输一次" autocomplete="new-password">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="accChangePwd">修改密码</button>
+          ${acc.hasPwd ? '<button class="btn" id="accRemovePwd">取消密码保护</button>' : ''}
+        </div>
+      ` : '<div class="acct-hint">当前没有登记账户。可在身份选择界面创建带密码的账户。</div>'}
+    </div>
+
+    <div class="set-group">
+      <h4>本机已登记的账户</h4>
+      <p class="gdesc">仅存于本机浏览器，不会上传任何服务器。</p>
+      ${all.length ? all.map(a => `
+        <div class="set-item">
+          <div>
+            <div>${escapeHtml(a.name || '未命名')} · ${roleLabel(a.role)}</div>
+            <div class="sdesc">${a.studentName ? escapeHtml(a.studentName) + '（' + a.studentId + '）' : '教师端'} · ${a.hasPwd ? '已设密码' : '无密码'}</div>
+          </div>
+          <button class="btn" data-del-acct="${a.id}">删除</button>
+        </div>`).join('') : '<div class="gdesc">本机还没有任何账户。</div>'}
+    </div>
+
+    <div class="set-group">
+      <h4>版权水印</h4>
+      <p class="gdesc">页面背景的 Nikki 水印与「© Nikki」标识为版权标识，删除即构成侵权。</p>
+      <div class="set-item">
+        <div><div>显示背景水印</div><div class="sdesc">关闭后仅保留顶栏与页脚的署名标识</div></div>
+        <button class="switch ${PREFS.showWatermark!==false?'on':''}" data-flag="showWatermark"></button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="setCopyright">查看版权信息</button>
+      </div>
+    </div>
+  `;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  const target = Array.from(body.querySelectorAll('.set-group')).find(g => {
+    const h = g.querySelector('h4');
+    return h && h.textContent.trim() === '我的档案';
+  });
+  while (tmp.firstElementChild) {
+    const node = tmp.firstElementChild;
+    if (target) target.parentNode.insertBefore(node, target);
+    else body.appendChild(node);
+  }
 }
 
 /* ---------- 设置面板 ---------- */
@@ -2832,6 +3400,7 @@ function openSettings() {
       body.querySelectorAll('[data-density]').forEach(x => x.classList.toggle('on', x.dataset.density===PREFS.density));
     };
   });
+  renderAccountSettings(body);
   renderPanelOrderList(body);
   const wk = body.querySelector('#setWeek');
   if (wk) wk.onchange = e => { setWeek(e.target.value); refresh(); toast('已切换到第 ' + PREFS.week + ' 周'); };
@@ -2840,12 +3409,51 @@ function openSettings() {
     if (PROFILE) { PROFILE.name = e.target.value; saveProfile(PROFILE); renderRoleBanner(); }
   };
   body.querySelector('#setSwitchRole').onclick = () => {
-    localStorage.removeItem(PROFILE_KEY);
+    clearSession();
+    try { localStorage.removeItem(PROFILE_KEY); } catch(e) {}
     closeSettings();
-    PROFILE = null;
-    document.getElementById('app').style.display = 'none';
-    document.getElementById('gate').classList.remove('hidden');
+    showGate();
   };
+  const chg = body.querySelector('#accChangePwd');
+  if (chg) chg.onclick = () => {
+    const acc = PROFILE && PROFILE.accountId ? findAccountById(PROFILE.accountId) : null;
+    if (!acc) { toast('当前没有登记账户'); return; }
+    const o = (body.querySelector('#accOldPwd') || {}).value || '';
+    const n1 = (body.querySelector('#accNewPwd') || {}).value || '';
+    const n2 = (body.querySelector('#accNewPwd2') || {}).value || '';
+    if (n1 !== n2) { toast('两次输入的新密码不一致'); return; }
+    const res = changePassword(acc.id, o, n1);
+    if (!res.ok) { toast(res.msg); return; }
+    toast('密码已修改');
+    openSettings();
+  };
+  const rm = body.querySelector('#accRemovePwd');
+  if (rm) rm.onclick = () => {
+    const acc = PROFILE && PROFILE.accountId ? findAccountById(PROFILE.accountId) : null;
+    if (!acc) return;
+    if (!confirm('确定取消本机账户的密码保护吗？')) return;
+    const accs = loadAccounts();
+    const hit = accs.find(a => a.id === acc.id);
+    if (hit) { hit.hasPwd = false; hit.pwdHash = null; hit.salt = null; saveAccounts(accs); }
+    toast('已取消密码保护');
+    openSettings();
+  };
+  body.querySelectorAll('[data-del-acct]').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.delAcct;
+      if (!confirm('删除该本机账户？其档案进度不受影响。')) return;
+      saveAccounts(loadAccounts().filter(a => a.id !== id));
+      if (PROFILE && PROFILE.accountId === id) {
+        clearSession();
+        showGate();
+      }
+      toast('账户已删除');
+      openSettings();
+    };
+  });
+  const sc = body.querySelector('#setCopyright');
+  if (sc) sc.onclick = openCopyright;
+
   body.querySelector('#setExport').onclick = doExport;
   body.querySelector('#setImport').onclick = doImport;
   body.querySelector('#setReset').onclick = doReset;
@@ -3828,6 +4436,99 @@ function bindWfEvents(s) {
   });
 }
 
+
+/* ==== js:writing feedback example ==== */
+const WRITING_EXAMPLE = {
+  title: '有关校园志愿服务的英文短文',
+  type: '应用文 · 邮件推荐',
+  score: 14, rewriteScore: 18, max: 25,
+  dims: { content: 2, structure: 2, language: 3 },
+  original: [
+    'Dear Mr. Smith, I am Li Hua from Class 5, Grade 2. Our school <span class="wx-mark">have</span> a volunteer activity. <span class="wx-mark">We clean the park. It is very meaningful.</span> I hope you can join us.',
+    'Last Sunday, <span class="wx-mark">we cleaned the park</span> near our school. We met at the school gate at eight o\'clock. There were about thirty students. <span class="wx-mark">We picked up rubbish and helped the old people in the park.</span> <span class="wx-mark">I hope you can join us next time.</span>',
+    'Yours sincerely, Li Hua'
+  ],
+  feedback: '本篇得分 14/25。三处基础句与两处主谓一致、时态错误使语言维度失分明显；正文缺少「具体项目名称、时间地点、报名方式」这一推荐类应用文的必备信息；结构上首段直入主题、结尾诉求重复出现两次。请按下方三项行动逐条修改后重写。',
+  actions: [
+    { text: '用 3 个不同衔接手段改写首段（Furthermore / What is more / As a result）', done: true },
+    { text: '把 3 个基础句升级为复合句（be + doing / not only ... but also / so that）', done: true },
+    { text: '结尾补写具体参加方式（时间、地点、报名方式），替换重复的 "I hope you can join us"', done: false }
+  ],
+  rewritten: [
+    'Dear Mr. Smith,',
+    'I am Li Hua from Class 5, Grade 2. Our school <span class="wx-fix">organises</span> a volunteer programme every Friday afternoon, and this term it focuses on the "Green Park" project in the neighbourhood.',
+    'Last Sunday, about thirty students met at the school gate at eight o\'clock. <span class="wx-fix">Not only did we pick up rubbish, but we also helped the elderly residents in the park, many of whom are unable to walk far on their own. What is more, the project helped us understand how small efforts can make a big difference.</span>',
+    '<span class="wx-fix">If you would like to join us, you are welcome to come to the Students\' Centre this Wednesday at four o\'clock, or simply sign up with your class monitor.</span>',
+    'Yours sincerely,',
+    'Li Hua'
+  ]
+};
+
+function renderWritingExample() {
+  const ex = WRITING_EXAMPLE;
+  const dimRow = Object.keys(WRITINGS.dims).map(k => {
+    const d = WRITINGS.dims[k];
+    const v = ex.dims[k] || 0;
+    return `<div class="wx-dim"><b>${d.label}</b><span class="n">−${v}</span><span style="color:var(--ink-3);font-size:11px">${d.desc}</span></div>`;
+  }).join('');
+
+  const actRow = ex.actions.map(a => `
+    <div class="wx-act ${a.done ? 'done' : ''}">
+      <span class="mk">${a.done ? '✓' : ''}</span><span>${escapeHtml(a.text)}</span>
+    </div>`).join('');
+
+  return `
+  <div class="wx">
+    <div class="wx-head">
+      <div style="flex:1;min-width:200px">
+        <div class="wx-head-t">示例：一次完整的「写 — 反馈 — 重写」</div>
+        <div class="wx-head-s">${escapeHtml(ex.title)} · ${escapeHtml(ex.type)} · 原分 ${ex.score}/${ex.max} · 重写 ${ex.rewriteScore}/${ex.max}</div>
+      </div>
+      <button class="wx-toggle" id="wxToggle">展开示例</button>
+    </div>
+    <div class="wx-body" id="wxBody" hidden>
+      <div>
+        <div class="wx-sec-t">原稿（高亮处为扣分点）</div>
+        <div class="wx-essay">${ex.original.map(l => `<span class="wx-line">${l}</span>`).join('')}</div>
+      </div>
+      <div>
+        <div class="wx-sec-t">三维扣分</div>
+        <div class="wx-dims">${dimRow}</div>
+      </div>
+      <div>
+        <div class="wx-sec-t">教师反馈</div>
+        <div class="wx-fb">${escapeHtml(ex.feedback)}</div>
+      </div>
+      <div>
+        <div class="wx-sec-t">修改行动项</div>
+        <div class="wx-acts">${actRow}</div>
+      </div>
+      <div>
+        <div class="wx-sec-t">重写稿（高亮处为改动）</div>
+        <div class="wx-essay">${ex.rewritten.map(l => `<span class="wx-line">${l}</span>`).join('')}</div>
+      </div>
+      <div class="wx-gain">
+        <span>重写提分</span>
+        <span class="big">+${ex.rewriteScore - ex.score}</span>
+        <span>分（${ex.score} → ${ex.rewriteScore}）</span>
+        <span style="color:var(--ink-3)">3 项行动中完成 2 项，未完成的 1 项需在下次训练中重点落实</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindWritingExample(root) {
+  const scope = root || document;
+  const btn = scope.querySelector('#wxToggle');
+  const body = scope.querySelector('#wxBody');
+  if (!btn || !body) return;
+  btn.onclick = () => {
+    const open = body.hasAttribute('hidden');
+    if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
+    btn.textContent = open ? '收起示例' : '展开示例';
+  };
+}
+
 /* ---------- 班级层面: 反馈闭环统计 ---------- */
 function renderFeedbackLoop(list) {
   const el = document.getElementById('feedbackLoop');
@@ -3901,6 +4602,8 @@ function renderFeedbackLoop(list) {
   }).join('');
 
   el.innerHTML = `
+    <div style="margin-bottom:14px">${renderWritingExample()}</div>
+
     <div class="fl-kpis">
       <div class="fl-kpi"><div class="l">作文总篇数</div><div class="v">${all.length}<span>篇</span></div><div class="m">全班累计记录</div></div>
       <div class="fl-kpi"><div class="l">反馈覆盖率</div><div class="v">${fbRate.toFixed(0)}<span>%</span></div><div class="m">${withFeedback}/${all.length} 篇有书面反馈</div></div>
@@ -3972,6 +4675,8 @@ function renderFeedbackLoop(list) {
         </div>
       </section>
     </div>`;
+
+  bindWritingExample(el);
 }
 
 /* ---------- 启动流程 ---------- */
@@ -3991,7 +4696,14 @@ function renderFeedbackLoop(list) {
     if (shared.profile) { PROFILE = shared.profile; saveProfile(PROFILE); }
   }
 
-  // 2. 没有档案则显示身份选择幕
+  // 2. 迁移旧版档案(无密码), 之后按会话判断
+  if (!PROFILE) {
+    const legacy = migrateLegacyProfile();
+    if (legacy) PROFILE = loadSession();
+  }
+  if (!PROFILE) PROFILE = loadSession();
+
+  // 3. 没有档案则显示身份选择幕
   if (!PROFILE) {
     const gate = buildGate();
     buildGateRef = gate;
@@ -4016,6 +4728,9 @@ function renderFeedbackLoop(list) {
   });
   bind('settingsFloat', openSettings);
   bind('closeSettings', closeSettings);
+  bind('copyrightBtn', openCopyright);
+  const cc = document.getElementById('ccClose');
+  if (cc) cc.onclick = closeCopyright;
 })();
 </script>
 
