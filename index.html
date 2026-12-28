@@ -2656,7 +2656,10 @@ function registerAccount(opts) {
     dup = accs.find(a => a.role === 'teacher');
   }
   if (dup) {
-    return { ok: false, msg: '该账户已存在，请直接登录。' };
+    if (opts.role === 'teacher') {
+      return { ok: false, msg: '本机已存在教师账户，请直接登录，或在设置中删除该账户后再创建。' };
+    }
+    return { ok: false, msg: '该学生在「' + roleLabel(opts.role) + '」角色下已有账户，请直接登录，或换一个学生创建新账户。' };
   }
   const salt = makeSalt();
   const acc = {
@@ -2962,6 +2965,7 @@ function buildGate() {
   const state = {
     role: initRole,
     tab: 'register',
+    tabUserSet: false,      // 用户是否手动点过页签 —— 手动点过就尊重用户选择
     studentId: initStuId,
     name: '',
     pwd: '',
@@ -2988,14 +2992,24 @@ function buildGate() {
         }).join('')
       : `<option value="">本机还没有${roleLabel(state.role)}账户</option>`;
 
+    // 选中的学生/孩子是否已有账户
     const regExists = isFam && accs.some(a => a.studentId === state.studentId);
-    // 教师端本机只允许一个账户, 已有账户时默认落在登录页签;
-    // 学生/家长按"所选学生是否已有账户"判断, 以便不同学生各建各的。
+    // 教师端本机只允许一个账户
     const teacherHasAcc = state.role === 'teacher' && accs.length > 0;
-    const remembered = state.loginId && findAccountById(state.loginId)
+    // 记住的账户是否属于当前角色
+    const remembered = !!state.loginId && !!findAccountById(state.loginId)
                        && findAccountById(state.loginId).role === state.role;
-    const activeTab = (regExists || teacherHasAcc || remembered) ? 'login' : state.tab;
+    // 默认落到登录页签(该学生/角色已有账户时), 但用户手动点过页签就尊重用户选择
+    const autoTab = (regExists || teacherHasAcc || remembered) ? 'login' : 'register';
+    const activeTab = state.tabUserSet ? state.tab : autoTab;
     if (activeTab === 'login' && !state.loginId && accs.length) state.loginId = accs[0].id;
+
+    // 选择器下方的提示: 该生是否已有账户
+    const stuHint = isFam
+      ? (regExists
+          ? '该学生在此角色下已有账户, 可直接登录; 若要为其他学生建账户, 换选上方的人。'
+          : '该学生在此角色下还没有账户, 可直接创建。')
+      : '';
 
     gate.innerHTML = `
       <div class="gate-inner">
@@ -3026,13 +3040,15 @@ function buildGate() {
             <button data-tab="login" class="${activeTab==='login'?'on':''}">已有账户，登录</button>
           </div>
 
+          ${isFam ? `
+            <div class="field-row">
+              <label>选择${who}是谁</label>
+              <select id="gateStudent">${stuOpts}</select>
+              <div class="sdesc" id="gateStuHint"></div>
+            </div>
+          ` : ''}
+
           ${activeTab === 'register' ? `
-            ${isFam ? `
-              <div class="field-row">
-                <label>选择${who}是谁</label>
-                <select id="gateStudent">${stuOpts}</select>
-              </div>
-            ` : ''}
             <div class="field-row">
               <label>你的称呼</label>
               <input type="text" id="gateName" placeholder="${isFam ? '例如：王小明 / 张女士' : '例如：李老师'}" value="${state.name}">
@@ -3093,8 +3109,11 @@ function buildGate() {
       btn.onclick = () => {
         state.role = btn.dataset.role;
         state.tab = 'register';
+        state.tabUserSet = false;
         state.pwd = ''; state.pwd2 = '';
         state.name = '';
+        // loginId 属于旧角色, 清掉后由 render() 按新角色重新挑选
+        state.loginId = '';
         const roleAccs = accountsForRole(state.role);
         const last = loadLast();
         const lastAcc = (last && last.accountId) ? findAccountById(last.accountId) : null;
@@ -3108,15 +3127,45 @@ function buildGate() {
         }
         // 该角色已有账户时, 默认落在登录页签(教师端只有一个账户)
         if (state.role === 'teacher' && roleAccs.length) state.loginId = roleAccs[0].id;
+        // 学生/家长: 若记忆账户属于新角色则沿用, 否则清空
+        if (state.role !== 'teacher') {
+          const same = state.loginId && findAccountById(state.loginId)
+                       && findAccountById(state.loginId).role === state.role;
+          if (!same) state.loginId = '';
+        }
         render();
       };
     });
     gate.querySelectorAll('.acct-tabs button').forEach(b => {
-      b.onclick = () => { state.tab = b.dataset.tab; state.pwd = ''; state.pwd2 = ''; render(); };
+      b.onclick = () => {
+        state.tab = b.dataset.tab;
+        state.tabUserSet = true;      // 记住用户选择, 不再被自动判定覆盖
+        state.pwd = ''; state.pwd2 = '';
+        render();
+      };
     });
 
+    const hintEl = gate.querySelector('#gateStuHint');
+    if (hintEl) hintEl.textContent = stuHint;
+
     const sel = gate.querySelector('#gateStudent');
-    if (sel) sel.onchange = e => { state.studentId = e.target.value; state.tab = 'register'; render(); };
+    if (sel) sel.onchange = e => {
+      const changed = e.target.value !== state.studentId;
+      state.studentId = e.target.value;
+      // 换人之后重新自动判定: 该生已有账户 -> 登录, 没有 -> 注册
+      state.tabUserSet = false;
+      state.tab = 'register';
+      if (changed) {
+        // loginId 属于旧学生, 必须清掉, 否则 remembered 仍为真
+        state.loginId = '';
+        const roleAccs = accountsForRole(state.role);
+        const hit = roleAccs.find(a => a.studentId === state.studentId);
+        if (hit) state.loginId = hit.id;
+        // 自动落到该生对应的页签: 已有账户 -> 登录, 没有 -> 注册
+        state.tab = hit ? 'login' : 'register';
+      }
+      render();
+    };
     const lg = gate.querySelector('#gateLogin');
     if (lg) lg.onchange = e => { state.loginId = e.target.value; render(); };
     const nm = gate.querySelector('#gateName');
@@ -3216,6 +3265,7 @@ function buildGate() {
       const r = role || (lastAcc ? lastAcc.role : 'teacher');
       state.role = r;
       state.tab = 'register';
+      state.tabUserSet = false;
       state.loginId = (lastAcc && lastAcc.role === r) ? lastAcc.id : '';
       state.pwd = ''; state.pwd2 = '';
       state.name = '';
