@@ -2914,8 +2914,37 @@ function showGate() {
   const gateEl = document.getElementById('gate');
   const appEl = document.getElementById('app');
   if (appEl) appEl.style.display = 'none';
-  if (!buildGateRef) buildGateRef = buildGate();
-  else buildGateRef.reset();
+  try {
+    if (!buildGateRef) buildGateRef = buildGate();
+    else buildGateRef.reset();
+  } catch (err) {
+    // 身份幕构建失败: 显示可读提示, 绝不留下"正在载入…"的死界面
+    console.error('[dashboard] buildGate 失败:', err);
+    if (gateEl) {
+      gateEl.innerHTML = '<div class="gate-inner">' +
+        '<h2>身份选择界面加载失败</h2>' +
+        '<p class="lead">请刷新页面重试（⌘R / F5）。' +
+        '若反复出现，可在下方清除本机缓存后重新设置账户。</p>' +
+        '<div class="acct-hint" style="margin-top:12px">' +
+        '错误信息：' + String(err && err.message ? err.message : err) + '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">' +
+        '<button class="btn" id="gateReload">刷新页面</button>' +
+        '<button class="btn" id="gateClearSession">清除本机账户并重试</button>' +
+        '</div></div>';
+      const rb = document.getElementById('gateReload');
+      if (rb) rb.onclick = () => location.reload();
+      const cb = document.getElementById('gateClearSession');
+      if (cb) cb.onclick = () => {
+        try {
+          localStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(PROFILE_KEY);
+        } catch (e) {}
+        location.reload();
+      };
+    }
+    if (gateEl) gateEl.classList.remove('hidden');
+    return;
+  }
   if (gateEl) gateEl.classList.remove('hidden');
 }
 
@@ -2924,15 +2953,20 @@ function buildGate() {
   const firstStu = STUDENTS[0];
   const last = loadLast();
   const lastAcc = (last && last.accountId) ? findAccountById(last.accountId) : null;
+  // 先算出 role / studentId / loginId, 再构造 state —— 避免在 state 的
+  // 初始化表达式里引用 state 自身 (暂时性死区, 会抛 ReferenceError).
+  const initRole = (lastAcc && lastAcc.role) ? lastAcc.role : 'teacher';
+  const initStuId = (lastAcc && lastAcc.studentId) ? lastAcc.studentId
+                    : (firstStu ? firstStu.id : '');
+  const initLoginId = (lastAcc && lastAcc.role === initRole) ? lastAcc.id : '';
   const state = {
-    role: (lastAcc && lastAcc.role) ? lastAcc.role : 'teacher',
+    role: initRole,
     tab: 'register',
-    studentId: (lastAcc && lastAcc.studentId) ? lastAcc.studentId
-              : (firstStu ? firstStu.id : ''),
+    studentId: initStuId,
     name: '',
     pwd: '',
     pwd2: '',
-    loginId: (lastAcc && lastAcc.role === state.role) ? lastAcc.id : ''
+    loginId: initLoginId
   };
 
   function render() {
@@ -3179,9 +3213,10 @@ function buildGate() {
     reset(role) {
       const last = loadLast();
       const lastAcc = (last && last.accountId) ? findAccountById(last.accountId) : null;
-      state.role = role || (lastAcc ? lastAcc.role : 'teacher');
+      const r = role || (lastAcc ? lastAcc.role : 'teacher');
+      state.role = r;
       state.tab = 'register';
-      state.loginId = (lastAcc && lastAcc.role === state.role) ? lastAcc.id : '';
+      state.loginId = (lastAcc && lastAcc.role === r) ? lastAcc.id : '';
       state.pwd = ''; state.pwd2 = '';
       state.name = '';
       state.studentId = (lastAcc && lastAcc.studentId) ? lastAcc.studentId
@@ -4724,12 +4759,16 @@ function renderFeedbackLoop(list) {
 
   // 3. 没有档案则显示身份选择幕
   if (!PROFILE) {
-    const gate = buildGate();
-    buildGateRef = gate;
-    document.getElementById('gate').classList.remove('hidden');
-    document.getElementById('app').style.display = 'none';
+    buildGateRef = null;
+    showGate();
   } else {
-    enterApp();
+    try {
+      enterApp();
+    } catch (err) {
+      console.error('[dashboard] enterApp 失败:', err);
+      PROFILE = null;
+      showGate();
+    }
   }
 
   // 3. 绑定设置按钮(带 null 防御,元素缺失不阻断 boot)
